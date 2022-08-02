@@ -266,6 +266,7 @@ function Shop() {
       {pageload && <Spinner />}
       {stores?.map((store, i) => (
         <Box
+          key={store.id}
           className={styles.shop__header}
           sx={{
             display: 'flex',

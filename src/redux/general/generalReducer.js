@@ -115,6 +115,13 @@ const reducer = (state = initialState, action) => {
         ...state,
         currentPaginationType: action.payload,
       };
+
+    case GeneralTypes.ALLOW_CHECKOUT:
+      return {
+        ...state,
+        status: action?.payload?.status,
+        error_message: action?.payload?.error_message
+      }
     default:
       return state;
   }
