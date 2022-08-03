@@ -5,6 +5,8 @@ import Head from 'next/head';
 import configureStore from '../src/redux/store';
 import { Provider, useDispatch, useSelector } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
+import StoresAroundYou from '../src/page-components/modal/StoresAroundYou';
+import Portal from '../components/Portal';
 import 'react-toastify/dist/ReactToastify.css';
 import { persistStore } from 'redux-persist';
 import { PersistGate } from 'redux-persist/integration/react';
@@ -19,16 +21,10 @@ const store = configureStore();
 // const persistor = persistStore(store);
 
 function MyApp({ Component, pageProps, router }) {
+  
   return (
     <>
       <Head>
-        <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,200;0,300;0,600;0,800;0,900;1,400;1,600&display=swap"
-          rel="stylesheet"
-        />
         <title>
           Afiari - Afiari is your best shop to buy food items anytime.
         </title>
@@ -36,7 +32,6 @@ function MyApp({ Component, pageProps, router }) {
           name="Description"
           content="Access our Afiari food market and grocery stores close to you where you can buy foodstuff and groceries from the comfort of your home or office"
         />
-
         <meta
           name="Keywords"
           content="Foodstuff in Nigeria,
@@ -54,6 +49,11 @@ Foodstuff market in Lagos"
           <AuthProvider>
             <ProtectedRoutes router={router}>
               <Component {...pageProps} />
+
+              <Portal elemId="modal">
+                {/* {(<StoresAroundYou newStore={searchNewStore} />)} */}
+                {(<StoresAroundYou />)}
+              </Portal>
             </ProtectedRoutes>
           </AuthProvider>
         </CartProvider>

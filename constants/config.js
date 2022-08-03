@@ -1,3 +1,4 @@
+// const BASE_URL = 'https://afiari-api-production.centralus.cloudapp.azure.com:444/api';
 const BASE_URL = 'https://afiariwebapi.centralus.cloudapp.azure.com:444/api';
 
 const ETERNAL_URL =
@@ -69,7 +70,7 @@ const API_ROUTES = {
     method: 'GET',
   },
   allCategories: {
-    route: 'Lookup/product-categories',
+    route: 'Lookup/afiari-store/product-categories',
     method: 'GET',
   },
   allGeneralMarket: {
@@ -105,7 +106,7 @@ const API_ROUTES = {
     method: 'PUT',
   },
   checkout: {
-    route: 'Shopping/my/checkout?service_country=',
+    route: 'Shopping/my/checkout',
     method: 'POST',
   },
   shopping_history: {
@@ -157,6 +158,22 @@ const API_ROUTES = {
     route: 'Product/reviews/can-user-post-review?productId=',
     method: 'GET',
   },
+  getStores: {
+    route: 'Store/get/stores-in-location',
+    method: 'GET'
+  },
+  getStoreProductsById: {
+    route: 'Store/products-from-store',
+    method: 'GET'
+  },
+  searchStore: {
+    route: 'Store/search/stores/in-location',
+    method: 'GET'
+  },
+  storeCategory: {
+    route: 'Product/category',
+    method: 'GET'
+  }
 };
 
 const authToken = 'Afiari_access';

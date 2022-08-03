@@ -112,6 +112,8 @@ const ShopCard = ({ isLoading, setIsLoading, query }) => {
     return newData;
   };
 
+  
+
   // const search = products()?.filter((item) =>
   //   item?.name?.toLowerCase().includes(query?.toLowerCase())
   // );
@@ -136,7 +138,7 @@ const ShopCard = ({ isLoading, setIsLoading, query }) => {
   }
 
   useEffect(() => {
-    setPageNumber(metaData.page_index);
+    if(metaData.page_index) setPageNumber(metaData.page_index);
   }, [number_of_pages]);
 
   // useEffect(() => {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { logo } from '../../../assests/images/loginSvg';
 import { Menu, ShoppingCart, Close, Clear, Search } from '@mui/icons-material';
 import {
@@ -13,6 +13,7 @@ import {
 } from '@mui/material';
 import { ButtonSmall as Button } from '../Button';
 import styles from '../../../styles/Navbar.module.css';
+import ReactTooltip from 'react-tooltip';
 import style from '../../../styles/Shop.module.css';
 import { ButtonSmall } from '../Button';
 import Image from 'next/image';
@@ -28,9 +29,16 @@ import { logout } from '../../redux/auth/authAction';
 import { useCart } from 'react-use-cart';
 import { getCart } from '../../redux/cart/cartAction';
 import { useRouter } from 'next/router';
+import StoresAroundYou from '../../page-components/modal/StoresAroundYou';
+import StoresLocation from '../../page-components/modal/StoresLocation';
+import { toggleModal } from '../../redux/stores/storesActions';
+import Portal from '../../../components/Portal';
+import { styled } from '@mui/material/styles';
+import Tooltip, { TooltipProps, tooltipClasses } from '@mui/material/Tooltip';
+
 
 const Navbar = () => {
-  const [showNav, setShowNav] = useState(false);
+  const [showNav, setShowNav] = useState(false)
   const [menuIcon, setMenuIcon] = useState(false);
   const [show, setShow] = useState(false);
   const { totalItems, emptyCart } = useCart();
@@ -57,7 +65,7 @@ const Navbar = () => {
     {
       id: 3,
       value: 'Stores around you',
-      route: '/',
+      // route: '/StoresModal',
     },
   ];
 
@@ -76,12 +84,33 @@ const Navbar = () => {
   };
 
   const changeLogo = () => {
-    setSearchField(true)
-  }
+    setSearchField(true);
+  };
 
   const clearSearchField = () => {
-    setVal('')
+    setVal('');
   };
+
+  const searchNewStore = () => {
+    setShowNav(current => !current)
+  }
+
+  const storesAround = () => {
+    setShowNav(current => !current)
+  }
+
+  const LightTooltip = styled(({ className, ...props }) => (
+    <Tooltip {...props} classes={{ popper: className }} />
+  ))(({ theme }) => ({
+    [`& .${tooltipClasses.tooltip}`]: {
+      backgroundColor: theme.palette.common.white,
+      color: 'rgba(0, 0, 0, 0.87)',
+      boxShadow: theme.shadows[1],
+      width: '200px',
+      fontWeight: 'bold',
+      fontSize: 11,
+    },
+  }));
 
 
   return (
@@ -135,59 +164,51 @@ const Navbar = () => {
               // border: '1px solid red',
             }}
           >
-            {navList?.map((list) => (
-              <Link href={list.route} key={list.i} passHref>
-                <li
-                  className={styles.nav__list}
-                  style={{
-                    fontWeight: list?.value === activePage ? '600' : '400',
+              {navList?.map((list) => {
+                if (list.value === 'Stores around you')
+                  return (
+                    <LightTooltip
+                      title="Allow Afiari Help you locate and shop from Stores close to your location" 
+                      placement='bottom-start'
+                    >
+                      <li
+                        key={list.id}
+                        className={styles.nav__list}
+                        style={{
+                          fontWeight: list?.value === activePage ? '600' : '400',
 
-                    color: list?.value === activePage ? '#000000' : '3a3a3a',
-                  }}
-                  onClick={() => {
-                    setActivePage(list?.value);
-                    setActive(true);
-                  }}
-                >
-                  {list?.value}
-                </li>
-              </Link>
-            ))}
-            {/* <li
-              className={styles.nav__list}
-              style={{
-                fontWeight: active ? '600' : '400',
+                          color: list?.value === activePage ? '#000000' : '3a3a3a',
+                        }}
+                        onClick={() => {
+                          dispatch(toggleModal());
+                          // setActivePage(list?.value);
+                          // setActive(true);
+                        }}
+                      >
+                        {list?.value}
+                      </li>
+                    </LightTooltip>
+                  );
+                return (
+                  <Link href={list.route} key={list.id} passHref>
+                    <li
+                      className={styles.nav__list}
+                      style={{
+                        fontWeight: list?.value === activePage ? '600' : '400',
 
-                color: active ? '#000000' : '3a3a3a',
-              }}
-              onClick={() => {
-                setActive(true);
-              }}
-            >
-              <Link href="/">Home </Link>
-            </li>
-
-            <li
-              className={styles.nav__list}
-              style={{
-                fontWeight: active ? '600' : '400',
-
-                color: active ? '#000000' : '3a3a3a',
-              }}
-            >
-              <Link href="/FoodMarket">Food Market</Link>
-            </li>
-
-            <li
-              className={styles.nav__list}
-              style={{
-                fontWeight: active ? '600' : '400',
-
-                color: active ? '#000000' : '3a3a3a',
-              }}
-            >
-              <Link href="/">Stores around you </Link>
-            </li> */}
+                        color: list?.value === activePage ? '#000000' : '3a3a3a',
+                      }}
+                      onClick={() => {
+                        setActivePage(list?.value);
+                        setActive(true);
+                      }}
+                    >
+                      {list?.value}
+                    </li>
+                  </Link>
+                );
+              })}
+           
           </Box>
         </Toolbar>
         <Box
@@ -441,8 +462,8 @@ const Navbar = () => {
                     : cartItems?.length} */}
               </Box>
             </Box>
-          </Link> 
-            {/* <Box
+          </Link>
+          {/* <Box
             sx={{
               display: { md: 'flex', xs: 'none' },
               flexDirection: 'row',
@@ -451,13 +472,13 @@ const Navbar = () => {
               width: '100%',
             }}
           > */}
-            {/* ////////////////////////// SEARCH TEXTAREA ////////////////// */}
-            {/* {
+          {/* ////////////////////////// SEARCH TEXTAREA ////////////////// */}
+          {/* {
               searchField ? <SearchNavbar /> : <Search />
             } */}
-            
+
           {/* </Box> */}
-        
+
           <Search
             className={styles.searchField}
             sx={{
@@ -521,9 +542,17 @@ const Navbar = () => {
                   <Link href="/FoodMarket"> Food Market </Link>
                 </li>
 
-                <li className={styles.nav__links} onClick={handleClose}>
-                  <Link href="/shops-around-you">Stores around you </Link>
-                </li>
+                <Tooltip title="Hello Stores" placement="bottom-start">
+                  <li className={styles.nav__links}>
+                    <span
+                      onClick={() => {
+                        dispatch(toggleModal());
+                      }}
+                    >
+                      Stores around you{' '}
+                    </span>
+                  </li>
+                </Tooltip>
               </ul>
 
               <Box
@@ -728,6 +757,8 @@ const Navbar = () => {
       {/* ///////////////////////////////////// end of side view for mobile ///////////////////////////////////////////////////////////////////////// */}
 
       {/*///////////////////// service for large screens ////////////////////////////////*/}
+
+      
     </AppBar>
   );
 };

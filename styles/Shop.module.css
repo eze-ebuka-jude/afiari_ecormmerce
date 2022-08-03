@@ -150,11 +150,10 @@
     display: flex;
     background: white;
     position: absolute;
-    top: 300px;
+    top: 280px;
     width: 100%;
     padding: 10px;
   }
-
 
   .checkout_pop_btn {
     width: 360px;

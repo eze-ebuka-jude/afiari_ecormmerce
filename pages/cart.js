@@ -12,6 +12,7 @@ import styles from '../styles/Shop.module.css';
 import { Delete } from '@mui/icons-material';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
+import { AllowCheckout } from '../src/redux/general/generalAction';
 import { useSelector, useDispatch } from 'react-redux';
 import {
   addCart,
@@ -86,9 +87,18 @@ function Cart() {
     setShow(false);
   };
 
+  const checkout = async() => {
+    const result = await AllowCheckout()
+    if (result.status === false) {
+      toast.error(result.error_message)
+    }else {
+      router.push('/checkout')
+    }   
+  }
+
   const onClick = () => {
     if (isLogged_in) {
-      router.push('/checkout');
+      checkout()
     } else {
       toast.error('You need to be logged in');
       router.push('/login');
