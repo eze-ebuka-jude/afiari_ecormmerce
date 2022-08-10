@@ -41,7 +41,7 @@ Foodstuff shop,
 Foodstuff market in Lagos"
         />
         <meta content='Afiari - Afiari is your best shop to buy food items anytime' />
-        <meta property='og:image' content="https://e7.pngegg.com/pngimages/397/656/png-clipart-shopping-cart-computer-icons-online-shopping-the-grocery-store-name-card-supermarket-vehicle.png" />
+        <meta property='og:image' content="https://uploads.afiari.com/images/afiari_social_banner.png" />
         <meta property='og:description' content="Access our Afiari food market and grocery stores close to you where you can buy foodstuff and groceries from the comfort of your home or office"/>
         <meta property='og:url' content='afiari.com'/>
 

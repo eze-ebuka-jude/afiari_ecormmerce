@@ -6,10 +6,38 @@ import styles from '../../styles/Profile.module.css';
 import leftArrow from '../../public/leftArrow.svg';
 import rightArrow from '../../public/rightArrow.svg';
 import { useSelector } from 'react-redux';
+import { withStyles } from "@material-ui/core/styles";
 
-const delivered = { color: 'green' }
-const pending = { color: 'yellow' }
-const cancelled = { color: 'red' }
+const RedTextTypography = withStyles({
+  root: {
+    color: "red"
+  }
+})(Typography);
+
+const BlackTextTypography = withStyles({
+  root: {
+    color: "black"
+  }
+})(Typography);
+
+const GreenTextTypography = withStyles({
+  root: {
+    color: "green"
+  }
+})(Typography);
+
+const YellowTextTypography = withStyles({
+  root: {
+    color: "yellow"
+  }
+})(Typography);
+
+const BlueTextTypography = withStyles({
+  root: {
+    color: "blue"
+  }
+})(Typography);
+
 
 function ShoppingHistory() {
   const { loading, shoppingHistory, user_address } = useSelector(
@@ -206,7 +234,15 @@ function ShoppingHistory() {
                           variant="p"
                         >
                           {/* {item?.order_status === "Delivered" ? delivered : cancelled} */}
-                          {item?.order_status}
+                          {item?.order_status === "Cancelled" ? (
+                            <RedTextTypography variant="p">Cancelled</RedTextTypography>
+                            ) : item?.order_status === "Confirmed" ? (
+                            <GreenTextTypography variant="p">Confirmed</GreenTextTypography>
+                            ) : item?.order_status === "New" ? (
+                            <BlueTextTypography variant="p">New</BlueTextTypography>
+                            ) : item?.order_status === "Pending" ? (
+                            <YellowTextTypography variant="p">Pending</YellowTextTypography>
+                            ) : (<BlackTextTypography variant="p">{item?.order_status}</BlackTextTypography>)}
                         </Typography>
                       </Box>
                     </>
