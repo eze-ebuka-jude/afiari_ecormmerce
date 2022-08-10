@@ -140,8 +140,7 @@ export const logInUser = (user, router, query) => async (dispatch) => {
 //         payload: result.error_message,
 //       });
 //     }
-//   } catch (error) {
-//     console.log(error);
+//   } catch (error) {;
 //   }
 // };
 
@@ -158,8 +157,6 @@ export const signUpUser = (user, router) => async (dispatch) => {
     });
 
     localStorage.setItem('signupMessage', JSON.stringify(result));
-
-    console.log(result);
 
     if (result.status === true) {
       dispatch(setIsLoading(false));
@@ -180,10 +177,7 @@ export const signUpUser = (user, router) => async (dispatch) => {
         payload: result,
       });
     }
-
-    console.log(user);
   } catch (error) {
-    console.log(error);
     const result = {
       status: false,
       error_message: 'Server error! Reload to continue.',
@@ -219,7 +213,6 @@ export const sendConfirmationMail = () => async (dispatch) => {
       url: API_ROUTES?.sendConfirmationMail?.route,
       method: API_ROUTES?.sendConfirmationMail?.method,
     });
-    console.log(result);
 
     if (result?.status === true) {
       dispatch(setIsLoading(false));
@@ -237,7 +230,6 @@ export const sendConfirmationMail = () => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -249,7 +241,6 @@ export const verifyPasswordReset = (email, token) => async (dispatch) => {
 //       url: API_ROUTES?.verifyPasswordReset?.route + '/' + email + '/' + token,
 //       method: API_ROUTES?.verifyPasswordReset?.method,
 //     });
-//     console.log(result);
 
 //     if (result.status === true) {
 //       dispatch(setIsLoading(false));
@@ -268,7 +259,6 @@ export const verifyPasswordReset = (email, token) => async (dispatch) => {
 
 //     return result;
 //   } catch (error) {
-//     console.log(error);
 //     throw new Error(error)
 //   }
 // =======
@@ -290,7 +280,6 @@ export const resetPassword = (userData) => async (dispatch) => {
         ...userData,
       },
     });
-    // console.log(result);
 
     if (result.status === true) {
       dispatch(setIsLoading(false));
@@ -307,7 +296,6 @@ export const resetPassword = (userData) => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -321,7 +309,6 @@ export const forgetPassword = (email) => async (dispatch) => {
         email: email,
       },
     });
-    console.log(result);
 
     if (result.status === true) {
       dispatch(setIsLoading(false));
@@ -336,7 +323,6 @@ export const forgetPassword = (email) => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
     const result = {
       status: false,
       error_message: 'Server error! Reload to continue.',
@@ -358,7 +344,6 @@ export const getExistingMails = () => async (dispatch) => {
       url: API_ROUTES?.existingEmails?.route,
       method: API_ROUTES?.existingEmails?.method,
     });
-    console.log(result);
 
     if (result?.status === true) {
       dispatch(setIsLoading(false));
@@ -375,7 +360,6 @@ export const getExistingMails = () => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -389,7 +373,6 @@ export const updateProfile = (data) => async (dispatch) => {
         ...data,
       },
     });
-    console.log(result);
 
     if (result?.status === true) {
       dispatch(setIsLoading(false));
@@ -406,6 +389,5 @@ export const updateProfile = (data) => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };

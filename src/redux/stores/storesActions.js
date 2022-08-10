@@ -55,7 +55,6 @@ export const getAllCountries = () => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -75,7 +74,6 @@ export const getAllCategories = () => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -101,7 +99,7 @@ export const getAllCategories = () => async (dispatch) => {
 //         });
 //       }
 //     } catch (error) {
-//       console.log(error);
+//    
 //     }
 //   };
 
@@ -137,7 +135,7 @@ export const getSingleProduct =
         });
       }
     } catch (error) {
-      console.log(error);
+
     }
   };
 
@@ -151,7 +149,6 @@ export const saveTestimony = (data) => async (dispatch) => {
       body: { ...data },
     });
 
-    console.log(response);
 
     if (response?.status === true) {
       dispatch({
@@ -160,7 +157,6 @@ export const saveTestimony = (data) => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -179,7 +175,6 @@ export const getTestimony = () => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -204,7 +199,7 @@ export const getSearchProduct =
         });
       }
     } catch (error) {
-      console.log(error);
+
     }
   };
 
@@ -234,8 +229,6 @@ export const getStores = ({ longitude, latitude, query, useQuery, pageNumber = 1
       needToken: false,
     });
 
-    console.log("ma for joor!!", result);
-
     if (result && result?.status == true) {
       dispatch({
         type: StoreTypes?.GET_STORES,
@@ -245,7 +238,6 @@ export const getStores = ({ longitude, latitude, query, useQuery, pageNumber = 1
       toast.error(result.err_message)
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -255,8 +247,6 @@ export const getStoreById = ({ id }) => async(dispatch) => {
     method: API_ROUTES.getStoreById.method,
     needToken: false,
   })
-
-  console.log("Response from storesId", result)
 
   if (result?.status === true && result?.result && result?.result?.length) {
     dispatch({
@@ -275,7 +265,6 @@ export const toggleModal = () => (dispatch) => {
 export const getSuggestions = (query) => async (dispatch) => {
   let result = await fetch(`${`/api/places/suggestions?query=${query}`}`);
   result = await result.json()
-  // console.log(result)
   
   dispatch({
     type: StoreTypes.STORE_SUGGESTIONS,
@@ -294,8 +283,6 @@ export const getAllStoreProducts =
         needToken: false,
       });
 
-      console.log("Response from storesActions", response)
-
       if (response?.status === true) {
         dispatch({
           type: StoreTypes?.GET_STORE_PRODUCTS_BY_ID,
@@ -307,7 +294,7 @@ export const getAllStoreProducts =
       }
       
     } catch (error) {
-      console.log(error);
+
     }
   };
  
@@ -323,8 +310,6 @@ export const getStoreProductsByCategory =
         needToken: false,
       });
 
-      console.log("it is me again!!", response, category_id, storeId)
-
       if (response?.status === true) {
         dispatch({
           type: StoreTypes?.GET_STORE_PRODUCTS_BY_CATEGORY,
@@ -336,7 +321,7 @@ export const getStoreProductsByCategory =
         });
       }
     } catch (error) {
-      console.log(error);
+
     }
   };
 
@@ -356,7 +341,6 @@ export const getStoreProductsByCategory =
 //       needToken: false,
 //     });
 
-//     console.log(result);
 
 //     if (result && result?.status == true) {
 //       dispatch({
@@ -367,7 +351,7 @@ export const getStoreProductsByCategory =
 //       toast.error(result.err_message)
 //     }
 //   } catch (error) {
-//     console.log(error);
+//  
 //   }
 // };
 
@@ -380,7 +364,6 @@ export const getStoreProductsByCategory =
 // export const getSuggestions = (query) => async (dispatch) => {
 //   let result = await fetch(`${`/api/places/suggestions?query=${query}`}`);
 //   result = await result.json()
-//   // console.log(result)
   
 //   dispatch({
 //     type: StoreTypes.STORE_SUGGESTIONS,
@@ -409,7 +392,7 @@ export const getStoreProductsByCategory =
 //         });
 //       }
 //     } catch (error) {
-//       console.log(error);
+//    
 //     }
 //   };
 
@@ -435,7 +418,7 @@ export const getStoreProductsByCategory =
 //         });
 //       }
 //     } catch (error) {
-//       console.log(error);
+//    
 //     }
 //   };
 
@@ -460,6 +443,6 @@ export const getStoreProductsByCategory =
 //         });
 //       }
 //     } catch (error) {
-//       console.log(error);
+//    
 //     }
 //   };

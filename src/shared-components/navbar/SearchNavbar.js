@@ -120,9 +120,9 @@ const SearchNavbar = ({ setIsLoading }) => {
       setSearchFieldLoaded(true);
     } else {
       setSearchFieldLoaded(false);
-      dispatch(setSearched(false));
-    //   const pageNumber = 1;
-      dispatch(getAllProducts(country));
+    //   dispatch(setSearched(false));
+    // //   const pageNumber = 1;
+    //   dispatch(getAllProducts(country));
     }
   }, [query]);
 
@@ -194,16 +194,19 @@ const SearchNavbar = ({ setIsLoading }) => {
                   return (
                     <>
                       <LightTooltip
-                        title="Allow Afiari Help you locate and shop from Stores close to your location" 
-                        placement='bottom-start'
+                        key={list.id}
+                        title="Allow Afiari Help you locate and shop from Stores close to your location"
+                        placement="bottom-start"
                       >
                         <li
                           key={list.id}
                           className={styles.nav__list}
                           style={{
-                            fontWeight: list?.value === activePage ? '600' : '400',
+                            fontWeight:
+                              list?.value === activePage ? '600' : '400',
 
-                            color: list?.value === activePage ? '#000000' : '3a3a3a',
+                            color:
+                              list?.value === activePage ? '#000000' : '3a3a3a',
                           }}
                           onClick={() => {
                             dispatch(toggleModal());

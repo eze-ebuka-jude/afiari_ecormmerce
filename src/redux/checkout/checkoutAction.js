@@ -62,7 +62,6 @@ export const publicKey = () => async (dispatch) => {
       dispatch(setIsLoading(false));
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -87,7 +86,6 @@ export const getPaymentOptions = () => async (dispatch) => {
       dispatch(setIsLoading(false));
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -113,7 +111,6 @@ export const addAddress = (address) => async (dispatch) => {
       dispatch(setIsLoading(false));
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -137,7 +134,6 @@ export const getAddress = () => async (dispatch) => {
       dispatch(setIsLoading(false));
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -164,7 +160,6 @@ export const initializePayment = (orderNumber) => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -195,7 +190,6 @@ export const getOrderNumber = (country_id) => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -219,7 +213,6 @@ export const verifyPayment = (ref) => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 export const placeOrder = (data) => async (dispatch) => {
@@ -256,7 +249,6 @@ export const placeOrder = (data) => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -276,6 +268,5 @@ export const getDialCode = () => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };

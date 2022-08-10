@@ -70,7 +70,6 @@ const Jquery = () => {
   //               ref: transaction_ref,
 
   //               callback: function (response) {
-  //                 console.log('paystack response => ', response);
   //                 //VERIFY PAYMENT
   //                 let VerifyUrlPath = API_ROUTES.verifyPayment.route;
   //                 $.ajax({
@@ -92,7 +91,6 @@ const Jquery = () => {
   //                     });
   //                   },
   //                   error: function (resp) {
-  //                     console.log('Error', resp);
   //                   },
   //                 });
   //               },
@@ -108,11 +106,9 @@ const Jquery = () => {
   //                   headers: Auth_Header,
   //                   success: function (resp) {
   //                     //$('#result').html(resp)
-  //                     console.log('User cancelled transaction', resp);
   //                     CancelCallback(resp);
   //                   },
   //                   error: function (resp) {
-  //                     console.log('Error occured on close ', resp);
   //                   },
   //                 });
   //               },
@@ -177,7 +173,6 @@ const Jquery = () => {
   //           PlaceOrderCallback(resp);
   //         },
   //         error: function (resp) {
-  //           console.log('Error occured on close ', resp);
   //         },
   //       });
   //     };
@@ -223,7 +218,6 @@ const Jquery = () => {
   };
 
   const GetPublicKey = (callback) => {
-    console.log("Public Key")
     $.ajax({
       method: 'GET',
       url: `${BASEURL}/Transaction/paystack/public-key`,
@@ -234,7 +228,6 @@ const Jquery = () => {
   };
 
   const KeyCallback = (resp) => {
-    console.log("KeyCallBack")
     if (resp?.status) {
       PaystackScript(PaystackCallback, resp?.result[0].public_key);
       return;
@@ -248,8 +241,6 @@ const Jquery = () => {
     let payload = JSON.stringify({
       orderNumber: orderNumber,
     });
-
-    console.log("PayStackScript")
 
     $.ajax({
       method: 'POST',
@@ -267,14 +258,11 @@ const Jquery = () => {
   };
 
   const PaystackCallback = (resp, publicKey) => {
-    console.log(resp)
     let transaction_ref;
     if (resp?.status) {
       transaction_ref = resp?.result[0]?.reference;
       let userEmail = getParameterByName('userEmail');
       let totalCost = resp?.result[0]?.amount;
-
-      console.log("Transaction", transaction_ref)
 
       //STEP 2: paystack process payment
       var handler = PaystackPop.setup({
@@ -284,7 +272,6 @@ const Jquery = () => {
         ref: transaction_ref,
 
         callback: function (response) {
-          console.log('paystack response => ', response);
           //VERIFY PAYMENT
           let VerifyUrlPath = API_ROUTES.verifyPayment.route;
           $.ajax({
@@ -308,7 +295,6 @@ const Jquery = () => {
               toast.success('Snap!', resp);
             },
             error: function (resp) {
-              console.log('Error', resp);
             },
           });
         },
@@ -324,11 +310,9 @@ const Jquery = () => {
             headers: Auth_Header,
             success: function (resp) {
               //$('#result').html(resp)
-              console.log('User cancelled transaction', resp);
               CancelCallback(resp);
             },
             error: function (resp) {
-              console.log('Error occured on close ', resp);
             },
           });
         },
@@ -395,7 +379,6 @@ const Jquery = () => {
         PlaceOrderCallback(resp);
       },
       error: function (resp) {
-        console.log('Error occured on close ', resp);
       },
     });
   };

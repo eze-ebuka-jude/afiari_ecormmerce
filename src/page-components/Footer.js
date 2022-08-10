@@ -139,10 +139,10 @@ const Footer = () => {
           }}
         >
           <Box component="ul" className={styles.footer__list}>
-            <Link href="/FoodMarket" passHref>
+            <Link href="/FoodMarket">
               <li>Food Market</li>
             </Link>
-            <Link href="/stores-around-you" passHref>
+            <Link href="/stores-around-you">
               <li>Stores Around You</li>
             </Link>
           </Box>
@@ -182,7 +182,7 @@ const Footer = () => {
             <Box component="li">
               <Box>
                 <Link href="/phone">
-                  <Box className="social__icons__wrapper" x>
+                  <Box className="social__icons__wrapper">
                     <IconButton>
                       <Phone className="social__icons" />
                     </IconButton>

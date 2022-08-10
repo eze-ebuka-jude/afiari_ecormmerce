@@ -168,6 +168,7 @@ const Navbar = () => {
                 if (list.value === 'Stores around you')
                   return (
                     <LightTooltip
+                      key={list.id}
                       title="Allow Afiari Help you locate and shop from Stores close to your location" 
                       placement='bottom-start'
                     >

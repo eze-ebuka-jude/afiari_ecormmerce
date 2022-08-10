@@ -6,17 +6,19 @@ import styles from '../../styles/Profile.module.css';
 import leftArrow from '../../public/leftArrow.svg';
 import rightArrow from '../../public/rightArrow.svg';
 import { useSelector } from 'react-redux';
+import ShoppingDetails from './ShoppingDetails';
 
-const delivered = { color: 'green' }
-const pending = { color: 'yellow' }
-const cancelled = { color: 'red' }
+const delivered = { color: 'green' };
+const pending = { color: 'yellow' };
+const cancelled = { color: 'red' };
 
 function ShoppingHistory() {
   const { loading, shoppingHistory, user_address } = useSelector(
     (state) => state.history
   );
+  const [selectedHistory, setSelectedHistory] = useState(null);
 
-  console.log(shoppingHistory)
+  console.log(shoppingHistory);
 
   return (
     <Box
@@ -39,204 +41,209 @@ function ShoppingHistory() {
           // justifyContent: 'center',
         }}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            height: '650px',
-            overflowX: 'hidden',
-            marginTop: '30px'
-            // border: '1px solid red',
-          }}
-        >
-          <Typography
-            variant="h6"
+        {!selectedHistory ? (
+          <Box
             sx={{
-              fontStyle: 'normal',
-              fontSize: { xs: '16px', md: '25px' },
-              lineHeight: { xs: '22px', md: '42px' },
-              //   textAlign: 'center',
-              letterSpacing: ' 0.04em',
-              color: ' #000000',
-              marginBottom: '16px',
+              display: 'flex',
+              flexDirection: 'column',
+              height: '650px',
+              overflowX: 'hidden',
+              marginTop: '30px',
+              // border: '1px solid red',
             }}
           >
-            {/*  heading*/}
-            SHOPPING HISTORY
-          </Typography>
-          {shoppingHistory.length !== 0 ? (
-            shoppingHistory.map((item) => (
-              <Box
-                key={item.id}
-                variant="div"
-                sx={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  padding: '23px',
-                  width: { xs: ' 236px', sm: '350px', md: '594px' },
-                  height: { xs: ' 123.19px', sm: '300px', md: '362px' },
-                  background: ' #FFFFFF',
-                  // boxShadow: ' 0px 1.48428px 1.85534px rgba(0, 0, 0, 0.15)',
-                  boxShadow: '2px 2px 5px #aaaaaa',
-                  borderRadius: ' 12.27672px',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: '25px',
-                }}
-              >
-                {/* card top */}
+            <Typography
+              variant="h6"
+              sx={{
+                fontStyle: 'normal',
+                fontSize: { xs: '16px', md: '25px' },
+                lineHeight: { xs: '22px', md: '42px' },
+                //   textAlign: 'center',
+                letterSpacing: ' 0.04em',
+                color: ' #000000',
+                marginBottom: '16px',
+              }}
+            >
+              {/*  heading*/}
+              SHOPPING HISTORY
+            </Typography>
+            {!selectedHistory && shoppingHistory.length !== 0 ? (
+              shoppingHistory.map((item) => (
                 <Box
+                  key={item.id}
                   variant="div"
                   sx={{
                     display: 'flex',
+                    flexDirection: 'column',
+                    padding: '23px',
+                    width: { xs: ' 236px', sm: '550px', md: '594px' },
+                    height: { xs: ' 123.19px', sm: '300px', md: '362px' },
+                    background: ' #FFFFFF',
+                    // boxShadow: ' 0px 1.48428px 1.85534px rgba(0, 0, 0, 0.15)',
+                    boxShadow: '2px 2px 5px #aaaaaa',
+                    borderRadius: ' 12.27672px',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginBottom: '25px',
                   }}
                 >
-                  <Box
-                    sx={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      width: { xs: '44px', sm: '90px', md: '174px' },
-                      height: { xs: '44px', sm: '90px', md: '174px' },
-                      cursor: 'pointer',
-                      marginRight: '5px'
-                    }}
-                  >
-                    <img
-                      src={
-                        item?.order_items?.[0].product_images?.[0]?.image_url
-                      }
-                      alt="item"
-                      width="100%"
-                      height="100%"
-                      style={{
-                        marginRight: '8px',
-                      }}
-                    />
-                  </Box>
-
+                  {/* card top */}
                   <Box
                     variant="div"
                     sx={{
                       display: 'flex',
-                      fontSize: '15px'
                     }}
                   >
-                    <>
-                      <Box
-                        variant="div"
-                        sx={{
-                          display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: 'left',
-                          justifyContent: 'center',
-                          margin: '0 20px 0 20px'
-                        }}
-                      >
-                        <Typography
-                          className={styles.profile__card__address__para}
-                          variant="p"
-                          sx={{
-                            fontWeight: { md: '700' },
-                          }}
-                        >
-                          Total Purchase
-                        </Typography>
-
-                        <Typography
-                          className={styles.profile__card__address__para}
-                          variant="p"
-                        >
-                          Order number
-                        </Typography>
-                        <Typography
-                          className={styles.profile__card__address__para}
-                          variant="p"
-                        >
-                          Order date
-                        </Typography>
-                        <Typography
-                          className={styles.profile__card__address__para}
-                          variant="p"
-                        >
-                          Order status
-                        </Typography>
-                      </Box>
-                      <Divider
-                        sx={{
-                          margin: '0 6px',
-                          border: ' 0.171069px solid rgba(0, 0, 0, 0.2)',
-                          height: '150px'
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        width: { xs: '44px', sm: '90px', md: '174px' },
+                        height: { xs: '44px', sm: '90px', md: '174px' },
+                        cursor: 'pointer',
+                        marginRight: '5px',
+                      }}
+                    >
+                      <img
+                        src={
+                          item?.order_items?.[0].product_images?.[0]?.image_url
+                        }
+                        alt="item"
+                        width="100%"
+                        height="100%"
+                        style={{
+                          marginRight: '8px',
                         }}
                       />
-                      <Box
-                        variant="div"
-                        sx={{
-                          display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: 'left',
-                          justifyContent: 'center',
-                          margin: '0 0 0 20px'
-                        }}
-                      >
-                        <Typography
-                          className={styles.profile__card__address__para}
-                          variant="p"
+                    </Box>
+
+                    <Box
+                      variant="div"
+                      sx={{
+                        display: 'flex',
+                        fontSize: '15px',
+                      }}
+                    >
+                      <>
+                        <Box
+                          variant="div"
                           sx={{
-                            fontWeight: { md: '700' },
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'left',
+                            justifyContent: 'center',
+                            margin: '0 20px 0 20px',
                           }}
                         >
-                          {item.currency + item.total_cost}
-                        </Typography>
-                        <Typography
-                          className={styles.profile__card__address__para}
-                          variant="p"
+                          <Typography
+                            className={styles.profile__card__address__para}
+                            variant="p"
+                            sx={{
+                              fontWeight: { md: '700' },
+                            }}
+                          >
+                            Total Purchase
+                          </Typography>
+
+                          <Typography
+                            className={styles.profile__card__address__para}
+                            variant="p"
+                          >
+                            Order number
+                          </Typography>
+                          <Typography
+                            className={styles.profile__card__address__para}
+                            variant="p"
+                          >
+                            Order date
+                          </Typography>
+                          <Typography
+                            className={styles.profile__card__address__para}
+                            variant="p"
+                          >
+                            Order status
+                          </Typography>
+                        </Box>
+                        <Divider
+                          sx={{
+                            margin: '0 6px',
+                            border: ' 0.171069px solid rgba(0, 0, 0, 0.2)',
+                            height: '150px',
+                          }}
+                        />
+                        <Box
+                          variant="div"
+                          sx={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'left',
+                            justifyContent: 'center',
+                            margin: '0 0 0 20px',
+                          }}
                         >
-                          {/* {item?.shipping_info?.street?.substr(0, 25)}
+                          <Typography
+                            className={styles.profile__card__address__para}
+                            variant="p"
+                            sx={{
+                              fontWeight: { md: '700' },
+                            }}
+                          >
+                            {item.currency + item.total_cost}
+                          </Typography>
+                          <Typography
+                            className={styles.profile__card__address__para}
+                            variant="p"
+                          >
+                            {/* {item?.shipping_info?.street?.substr(0, 25)}
                           ... */}
-                          {item?.order_number}
-                        </Typography>
-                        <Typography
-                          className={styles.profile__card__address__para}
-                          variant="p"
-                        >
-                          {(shoppingHistory?.[0]?.date_ordered).substr(0, 10)}
-                        </Typography>
-                        <Typography
-                          className={styles.profile__card__address__para}
-                          variant="p"
-                        >
-                          {/* {item?.order_status === "Delivered" ? delivered : cancelled} */}
-                          {item?.order_status}
-                        </Typography>
-                      </Box>
-                    </>
+                            {item?.order_number}
+                          </Typography>
+                          <Typography
+                            className={styles.profile__card__address__para}
+                            variant="p"
+                          >
+                            {(shoppingHistory?.[0]?.date_ordered).substr(0, 10)}
+                          </Typography>
+                          <Typography
+                            className={styles.profile__card__address__para}
+                            variant="p"
+                          >
+                            {/* {item?.order_status === "Delivered" ? delivered : cancelled} */}
+                            {item?.order_status}
+                          </Typography>
+                        </Box>
+                      </>
+                    </Box>
+                  </Box>
+
+                  {/* card down */}
+                  <Box variant="div">
+                    <ButtonSmall
+                      className={styles.profile__shipping_btn}
+                      text="MORE DETAILS"
+                      onClick={() => setSelectedHistory({ ...item })}
+                    />
                   </Box>
                 </Box>
-
-                {/* card down */}
-                <Box variant="div">
-                  <ButtonSmall
-                    className={styles.profile__shipping_btn}
-                    text="MORE DETAILS"
-                  />
-                </Box>
+              ))
+            ) : (
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '100%',
+                  height: '100%',
+                  // border: '1px solid red',
+                }}
+              >
+                <h4>Your Shopping history is empty</h4>
               </Box>
-            ))
-          ) : (
-            <Box
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '100%',
-                height: '100%',
-                // border: '1px solid red',
-              }}
-            >
-              <h4>Your Shopping history is empty</h4>
-            </Box>
-          )}
-        </Box>
+            )}
+          </Box>
+        ) : (
+          <ShoppingDetails detail={selectedHistory} />
+        )}
       </Box>
       <Box
         sx={{

@@ -11,7 +11,6 @@ function DeleteNotification({ id, handleModal, handleCancel }) {
   const { country, isLogged_in } = useSelector((state) => state?.auth);
 
   const { removeItem } = useCart();
-  console.log(id);
   const dispatch = useDispatch();
   return (
     <Box

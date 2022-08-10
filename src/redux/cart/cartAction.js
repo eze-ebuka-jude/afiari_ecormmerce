@@ -26,7 +26,6 @@ export const getCart = () => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -51,7 +50,6 @@ export const addCart = (data) => async (dispatch) => {
       dispatch(getCart());
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -75,7 +73,6 @@ export const addMultipleCart = (data, cart) => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -90,7 +87,6 @@ export const handleDelete = (data) => async (dispatch) => {
     });
 
     if (response?.status === true) {
-      console.log('deleted cart');
       dispatch({
         type: CartTypes?.DELETE_CART,
         payload: response?.result,
@@ -98,7 +94,6 @@ export const handleDelete = (data) => async (dispatch) => {
       dispatch(getCart());
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -120,7 +115,6 @@ export const handleUpdate = (data) => async (dispatch) => {
     });
 
     if (response?.status === true) {
-      console.log('updated cart');
       dispatch({
         type: CartTypes?.UPDATE_CART,
         payload: response?.success_message,
@@ -129,6 +123,5 @@ export const handleUpdate = (data) => async (dispatch) => {
       dispatch(getCart());
     }
   } catch (error) {
-    console.log(error);
   }
 };
