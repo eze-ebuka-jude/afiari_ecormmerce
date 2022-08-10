@@ -1,11 +1,15 @@
 import { Box, Divider, Typography } from '@mui/material';
 import Image from 'next/image';
-import React, { Fragment } from 'react';
+import React, { useState, Fragment } from 'react';
 import { ButtonSmall } from '../../src/shared-components/Button';
 import styles from '../../styles/Profile.module.css';
 import leftArrow from '../../public/leftArrow.svg';
 import rightArrow from '../../public/rightArrow.svg';
 import { useSelector } from 'react-redux';
+
+const delivered = { color: 'green' }
+const pending = { color: 'yellow' }
+const cancelled = { color: 'red' }
 
 function ShoppingHistory() {
   const { loading, shoppingHistory, user_address } = useSelector(
@@ -49,7 +53,6 @@ function ShoppingHistory() {
             variant="h6"
             sx={{
               fontStyle: 'normal',
-              fontWeight: 'bold',
               fontSize: { xs: '16px', md: '25px' },
               lineHeight: { xs: '22px', md: '42px' },
               //   textAlign: 'center',
@@ -70,14 +73,15 @@ function ShoppingHistory() {
                   display: 'flex',
                   flexDirection: 'column',
                   padding: '23px',
-                  width: { xs: ' 236px', sm: '350px', md: '694px' },
+                  width: { xs: ' 236px', sm: '350px', md: '594px' },
                   height: { xs: ' 123.19px', sm: '300px', md: '362px' },
                   background: ' #FFFFFF',
-                  boxShadow: ' 0px 1.48428px 1.85534px rgba(0, 0, 0, 0.15)',
-                  borderRadius: ' 9.27672px',
+                  // boxShadow: ' 0px 1.48428px 1.85534px rgba(0, 0, 0, 0.15)',
+                  boxShadow: '2px 2px 5px #aaaaaa',
+                  borderRadius: ' 12.27672px',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  marginBottom: '15px',
+                  marginBottom: '25px',
                 }}
               >
                 {/* card top */}
@@ -94,6 +98,7 @@ function ShoppingHistory() {
                       width: { xs: '44px', sm: '90px', md: '174px' },
                       height: { xs: '44px', sm: '90px', md: '174px' },
                       cursor: 'pointer',
+                      marginRight: '5px'
                     }}
                   >
                     <img
@@ -113,6 +118,7 @@ function ShoppingHistory() {
                     variant="div"
                     sx={{
                       display: 'flex',
+                      fontSize: '15px'
                     }}
                   >
                     <>
@@ -121,8 +127,9 @@ function ShoppingHistory() {
                         sx={{
                           display: 'flex',
                           flexDirection: 'column',
-                          alignItems: 'center',
+                          alignItems: 'left',
                           justifyContent: 'center',
+                          margin: '0 20px 0 20px'
                         }}
                       >
                         <Typography
@@ -139,19 +146,26 @@ function ShoppingHistory() {
                           className={styles.profile__card__address__para}
                           variant="p"
                         >
-                          Delivery Address
+                          Order number
                         </Typography>
                         <Typography
                           className={styles.profile__card__address__para}
                           variant="p"
                         >
-                          Delivery date
+                          Order date
+                        </Typography>
+                        <Typography
+                          className={styles.profile__card__address__para}
+                          variant="p"
+                        >
+                          Order status
                         </Typography>
                       </Box>
                       <Divider
                         sx={{
                           margin: '0 6px',
-                          border: ' 0.371069px solid rgba(0, 0, 0, 0.3)',
+                          border: ' 0.171069px solid rgba(0, 0, 0, 0.2)',
+                          height: '150px'
                         }}
                       />
                       <Box
@@ -159,8 +173,9 @@ function ShoppingHistory() {
                         sx={{
                           display: 'flex',
                           flexDirection: 'column',
-                          alignItems: 'center',
+                          alignItems: 'left',
                           justifyContent: 'center',
+                          margin: '0 0 0 20px'
                         }}
                       >
                         <Typography
@@ -176,14 +191,22 @@ function ShoppingHistory() {
                           className={styles.profile__card__address__para}
                           variant="p"
                         >
-                          {item?.shipping_info?.street?.substr(0, 25)}
-                          ...
+                          {/* {item?.shipping_info?.street?.substr(0, 25)}
+                          ... */}
+                          {item?.order_number}
                         </Typography>
                         <Typography
                           className={styles.profile__card__address__para}
                           variant="p"
                         >
                           {(shoppingHistory?.[0]?.date_ordered).substr(0, 10)}
+                        </Typography>
+                        <Typography
+                          className={styles.profile__card__address__para}
+                          variant="p"
+                        >
+                          {/* {item?.order_status === "Delivered" ? delivered : cancelled} */}
+                          {item?.order_status}
                         </Typography>
                       </Box>
                     </>

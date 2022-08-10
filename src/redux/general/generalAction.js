@@ -250,7 +250,7 @@ export const setInitialMetaData = () => async (dispatch) => {
 
 export const AllowCheckout = () => {
   const result = httpRequest({
-    url: `${API_ROUTES.checkout.route}?service_country=08d9c086-88ab-40d7-8029-e7df4efadc60`,
+    url: `${API_ROUTES.checkout.route}08d9c086-88ab-40d7-8029-e7df4efadc60`,
     method: API_ROUTES.checkout.method,
     needToken: true
   })

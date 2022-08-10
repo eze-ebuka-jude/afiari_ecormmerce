@@ -22,6 +22,7 @@ const initialState = {
   currentCategory: null,
   toggleModalState: false,
   stores: [],
+  store: null,
   storeProducts: [],
   storeProductCategory: [],
   suggestions: [{ label: 'Current location', coords: null }],
@@ -133,6 +134,12 @@ const reducer = (state = initialState, action) => {
         ...state,
         stores: [...action.payload],
       };
+
+    case StoreTypes.GET_STORE_BY_ID:
+      return {
+        ...state,
+        store: action.payload
+      }
     
     case StoreTypes.STORE_SUGGESTIONS: 
       // console.log(action.payload)

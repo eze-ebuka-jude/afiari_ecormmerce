@@ -76,11 +76,11 @@
   color: #000000;
 }
 .profile__card__address__para {
-  font-size: 20px;
-  line-height: 27px;
+  font-size: 15px;
+  line-height: 5px;
   letter-spacing: 0.04em;
   color: #000000;
-  margin-bottom: 8px;
+  margin-bottom: 30px;
 }
 
 .profile__card__address__para__value {
