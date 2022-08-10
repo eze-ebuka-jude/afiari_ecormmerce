@@ -27,6 +27,7 @@ import {
 
 function Checkout() {
   const [showModal, setShowModal] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [showPaymentForm, setShowPaymentForm] = useState(false);
   const { cart } = useSelector((state) => state.cart);
 
@@ -64,14 +65,20 @@ function Checkout() {
   };
 
   useEffect(() => {
-    dispatch(publicKey());
-    dispatch(getOrderNumber(country));
-    dispatch(getAddress());
-    dispatch(getCart());
-    dispatch(handleSelectedPaymentMethod(''));
-    dispatch(handleSelectedAddress(''));
+    setIsLoading(true)
+    const action = [
+      dispatch(publicKey()),
+      dispatch(getOrderNumber(country)),
+      dispatch(getAddress()),
+      dispatch(getCart()),
+      dispatch(handleSelectedPaymentMethod('')),
+      dispatch(handleSelectedAddress('')),
+    ]
+    
+    Promise.all(action).then(() => {setIsLoading(false)})
+    
     localStorage.setItem('verify_status', false);
-  }, [country, dispatch]);
+  }, []);
 
   return (
     <Box
@@ -292,7 +299,7 @@ function Checkout() {
 
           {/*/////////////////////////////////// right    ////////////////////////////// */}
 
-          <CheckoutCart handleCheckOut={handleCheckOut} />
+          <CheckoutCart handleCheckOut={handleCheckOut} loading={isLoading} />
 
           {/*/////////////////////////////////// right    ////////////////////////////// */}
         </Box>

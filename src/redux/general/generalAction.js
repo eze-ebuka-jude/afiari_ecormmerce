@@ -247,3 +247,23 @@ export const setInitialMetaData = () => async (dispatch) => {
     type: GeneralTypes?.SET_INITIAL_METADATA,
   });
 };
+
+export const AllowCheckout = () => {
+  const result = httpRequest({
+    url: `${API_ROUTES.checkout.route}08d9c086-88ab-40d7-8029-e7df4efadc60`,
+    method: API_ROUTES.checkout.method,
+    needToken: true
+  })
+
+  return result
+
+  // if(result?.status === true) {
+  //   dispatch({
+  //     type: GeneralTypes?.ALLOW_CHECKOUT,
+  //     payload: {
+  //       status: result.status,
+  //       errorMessage: result.error_message
+  //     }
+  //   })
+  // }
+}

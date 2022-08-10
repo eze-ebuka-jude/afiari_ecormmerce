@@ -31,6 +31,7 @@ import {
   getAllCountries,
   getSearchProduct,
   setSearched,
+  getStoreById,
   setInitialMetaData,
 } from '../../src/redux/stores/storesActions';
 import Spinner from '../../components/Spinner';
@@ -65,7 +66,7 @@ function Shop() {
 
   const dispatch = useDispatch();
 
-  const { stores } = useSelector(
+  const { stores, store } = useSelector(
     (state) => state.stores
   )
 
@@ -167,6 +168,16 @@ function Shop() {
     setItemID(id);
   };
 
+  useEffect(() => {
+    setPageload(true)
+    const id = router.query.id
+    dispatch(getStoreById({ id })).then(() =>
+      setPageload(false)
+    )
+    console.log('jjjjdjdjdj')
+  }, [])
+
+
   const handleModal = (id) => {
     setShow(!show);
     dispatch(handleDelete(id));
@@ -242,6 +253,10 @@ function Shop() {
      setIsLoading(false)
    }, [storeProducts, searched, storeProductCategory]);
 
+   useEffect(() => {
+    console.log(store)
+   }, [store])
+
   return (
     <Box
       sx={{
@@ -264,8 +279,8 @@ function Shop() {
         />
       )}
       {pageload && <Spinner />}
-      {stores?.map((store, i) => (
-        <Box
+      {store ? (<Box
+          key={stores.id}
           className={styles.shop__header}
           sx={{
             display: 'flex',
@@ -282,13 +297,30 @@ function Shop() {
             marginBottom: '25px',
           }}
         >
+          {/* <Box
+            sx={{
+              background: 'lightgrey',
+              width: { md: '100px', xs: '50px' },
+              height: { md: '100px', xs: '50px' },
+              objectFit: 'contain',
+              boxShadow:
+                '0px 4.16667px 8.33333px rgba(0, 0, 0, 0.08)',
+              borderRadius: '50%',
+              // border: '1px solid black',
+              marginLeft: '10px',
+              overflow: 'hidden'
+            }}
+          >
+            <img src={store?.store_image_url} style={{ height: '100%', width: '100%'}}  />
+          </Box> */}
           <Box
             sx={{
               display: 'flex',
               flexDirection: 'column',
               justifyContent: { xs: 'center', md: 'space-evenly' },
               width: { xs: '100%', md: '50%' },
-              height: '100%',
+              height: '600px',
+              lineHeight: '10px'
             }}
           >
             {/* <ReactTypingEffect text={['Hello.', 'World!']} /> */}
@@ -339,48 +371,81 @@ function Shop() {
                 );
               }}
             />
-            <Typography
-              //   className={styles.shop__header__text}
-              variant="h1"
+            <Box
               sx={{
-                fontWeight: '600',
-                fontSize: { xs: '20px', md: '38px' },
-                lineHeight: { xs: '37px', md: '45px' },
-                textAlign: { xs: 'center', md: 'justify' },
-                color: { xs: ' #FFFFFF', md: '#3a3a3a' },
-                display: { xs: 'none', md: 'flex' },
-                flexDirection: 'column',
-                alignItems: { xs: 'center', md: 'flex-start' },
-                justifyContent: 'center',
-                width: { xs: '100%', md: '445px', lg: '632px' },
-                height: { xs: '100%', md: 'auto' },
-                background: { xs: ' rgba(0, 34, 25, 0.824)', md: 'none' },
-                padding: { xs: '2rem', md: '0rem' },
+                display: 'flex',
+                justifyContent: 'space-between',
+                padding: '20px 20px 50px 0',
+                width: '100%'
               }}
             >
-              {store?.name}
-            </Typography>
-            <Typography
-              variant="p"
+              <Box
               sx={{
-                fontWeight: '400',
-                fontSize: { xs: '16px', md: '24px' },
-                lineHeight: { xs: '33px' },
-                textAlign: { xs: 'center', md: 'justify' },
-                color: { xs: ' #FFFFFF', md: '#3a3a3a' },
-                display: { xs: 'none', md: 'flex' },
-                flexDirection: 'column',
-                alignItems: { xs: 'center', md: 'flex-start' },
-                justifyContent: 'center',
-                width: { xs: '100%', md: '445px', lg: '632px' },
-                height: { xs: '100%', md: 'auto' },
-                background: { xs: ' rgba(0, 34, 25, 0.824)', md: 'none' },
-                padding: { xs: '2rem', md: '0rem' },
-              }}
-            >
-              {' '}
-              {store?.address}
-            </Typography>
+                  background: 'lightgrey',
+                  width: { md: '200px', xs: '50px' },
+                  height: { md: '200px', xs: '50px' },
+                  objectFit: 'contain',
+                  boxShadow:
+                    '0px 4.16667px 8.33333px rgba(0, 0, 0, 0.08)',
+                  borderRadius: '50%',
+                  // border: '1px solid black',
+                  
+                  overflow: 'hidden'
+                }}
+              >
+                <img src={store.store_image_url} style={{ width: '100%', height: '100%' }} />
+              </Box>
+              <Box
+                sx={{
+                  margin: '40px 0 10px 10px'
+                }}
+              >
+                <Typography
+                  //   className={styles.shop__header__text}
+                  variant="h1"
+                  sx={{
+                    fontWeight: '600',
+                    fontSize: { xs: '20px', md: '28px' },
+                    lineHeight: { xs: '37px', md: '45px' },
+                    textAlign: { xs: 'center', md: 'justify' },
+                    color: { xs: ' #FFFFFF', md: '#3a3a3a' },
+                    display: { xs: 'none', md: 'flex' },
+                    flexDirection: 'column',
+                    alignItems: { xs: 'center', md: 'flex-start' },
+                    justifyContent: 'center',
+                    // width: { xs: '100%', md: '445px', lg: '632px' },
+                    height: { xs: '100%', md: 'auto' },
+                    background: { xs: ' rgba(0, 34, 25, 0.824)', md: 'none' },
+                    padding: { xs: '2rem', md: '0rem' },
+                    paddingTop: '100px'
+                  }}
+                >
+                  {store?.name}
+                </Typography>
+                <Typography
+                  variant="p"
+                  sx={{
+                    fontWeight: '400',
+                    fontSize: { xs: '16px', md: '24px' },
+                    lineHeight: { xs: '33px' },
+                    textAlign: { xs: 'center', md: 'justify' },
+                    color: { xs: ' #FFFFFF', md: '#3a3a3a' },
+                    display: { xs: 'none', md: 'flex' },
+                    flexDirection: 'column',
+                    alignItems: { xs: 'center', md: 'flex-start' },
+                    justifyContent: 'center',
+                    // width: { xs: '100%', md: '445px', lg: '632px' },
+                    height: { xs: '100%', md: 'auto' },
+                    background: { xs: ' rgba(0, 34, 25, 0.824)', md: 'none' },
+                    padding: { xs: '2rem', md: '0rem' },
+                    paddingTop: '20px'
+                  }}
+                >
+                  {' '}
+                  {store?.address}
+                </Typography>
+              </Box>
+            </Box>
 
             <Box
               className={styles.mobileSearchView}
@@ -448,8 +513,9 @@ function Shop() {
           >
             <Image src={storeImg} alt="product" width={400} height={300} />
           </Box>
-        </Box>
-      ))}
+        </Box>) : (
+          <Box><Typography>Store Not Found</Typography></Box>
+        )}
       <Box
         component="div"
         sx={{

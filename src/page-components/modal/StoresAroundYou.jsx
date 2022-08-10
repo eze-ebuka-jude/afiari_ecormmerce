@@ -162,7 +162,6 @@ export default function StoresAroundYou(props) {
     setStoreState(current => !current)
   }
 
-
   //SHOW TOAST ERROR
   useEffect(() => {
     if (accessInfo.browserAccess === null && accessInfo.userResponse === null) return 
@@ -284,6 +283,7 @@ export default function StoresAroundYou(props) {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
+      
       }}
     >
       {!storeState ? (
@@ -337,7 +337,7 @@ export default function StoresAroundYou(props) {
             </Box>
           ) : (
             <>
-              <DialogContent>
+              <DialogContent sx={{ maxHeight: '550px'}}>
                 <Box
                   sx={{
                     display: 'flex',
@@ -438,18 +438,19 @@ export default function StoresAroundYou(props) {
                           background: 'lightgrey',
                           width: { md: '100px', xs: '50px' },
                           height: { md: '100px', xs: '50px' },
+                          objectFit: 'contain',
                           boxShadow:
                             '0px 4.16667px 8.33333px rgba(0, 0, 0, 0.08)',
                           borderRadius: '50%',
                           // border: '1px solid black',
                           marginLeft: '10px',
+                          overflow: 'hidden'
                         }}
                       >
                         {!store?.store_image_url ? (
                           <></>
                         ) : (
-                          <img src={store?.store_image_url} style={{ borderRadius: '50%', width: { md: '100px', xs: '50px' },
-                          height: { md: '100px', xs: '50px' }}} />
+                          <img src={store?.store_image_url} style={{ height: '100%', width: '100%'}}  />
                         )}
                         {/* <Image
                       src={store?.store_image_url} 
@@ -477,11 +478,6 @@ export default function StoresAroundYou(props) {
                           }}
                         >
                           {store?.address}
-                        </Typography>
-                        <Typography
-                          sx={{ wordBreak: 'break-word', fontSize: '10px' }}
-                        >
-                          {store?.contact_phone}
                         </Typography>
                       </Box>
                     </Box>

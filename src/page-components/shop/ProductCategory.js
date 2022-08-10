@@ -84,6 +84,8 @@ const ProductCategory = ({setIsLoading}) => {
           justifyContent: 'center',
           width: '100%',
           height: 'auto',
+          maxHeight: '300px',
+          overflowY: 'auto',
           overflowX: 'hidden',
           marginTop: '0 !important'
         }}

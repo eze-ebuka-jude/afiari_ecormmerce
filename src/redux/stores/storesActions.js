@@ -221,14 +221,14 @@ export const setInitialMetaData = () => async (dispatch) => {
   });
 };
 
-export const getStores = ({ longitude, latitude, query, useQuery }) => async (dispatch) => {
+export const getStores = ({ longitude, latitude, query, useQuery, pageNumber = 1 }) => async (dispatch) => {
 
   try {
     const result = await httpRequest({
       url: useQuery ? 
         `${API_ROUTES?.searchStore?.route}?longitude=${longitude}&latitude=${latitude}&storeName=${query}` 
         : `${API_ROUTES?.getStores?.route}?longitude=${longitude}&latitude=${latitude}`,
-      // url: `${API_ROUTES?.getStores?.route}?longitude=${longitude}&latitude=${latitude}${useQuery ? 'storeName='+query :''}`,
+      // url: `${API_ROUTES?.getStores?.route}?page_number=${pageNumber}`,
       // url: `${API_ROUTES?.getStores?.route}?longitude=1&latitude=1`,
       method: API_ROUTES?.getStores?.method,
       needToken: false,
@@ -248,6 +248,23 @@ export const getStores = ({ longitude, latitude, query, useQuery }) => async (di
     console.log(error);
   }
 };
+
+export const getStoreById = ({ id }) => async(dispatch) => {
+  const result = await httpRequest({
+    url: `${API_ROUTES?.getStoreById?.route}/${id}`,
+    method: API_ROUTES.getStoreById.method,
+    needToken: false,
+  })
+
+  console.log("Response from storesId", result)
+
+  if (result?.status === true && result?.result && result?.result?.length) {
+    dispatch({
+      type: StoreTypes?.GET_STORE_BY_ID,
+      payload: result?.result[0]
+    });
+  }
+}
 
 export const toggleModal = () => (dispatch) => {
   dispatch({

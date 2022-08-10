@@ -20,6 +20,7 @@ import { useState } from 'react';
 import { Delete } from '@mui/icons-material';
 import { handleDelete } from '../../redux/cart/cartAction';
 import { toast } from 'react-toastify';
+import { AllowCheckout } from '../../redux/general/generalAction';
 
 const CartComponent = ({ handleCancel, setId }) => {
   const {
@@ -47,6 +48,15 @@ const CartComponent = ({ handleCancel, setId }) => {
 
   const disableCheckoutBtn =
     !cartItems || cartItems?.length === 0 ? true : false;
+
+  const checkout = async() => {
+    const result = await AllowCheckout()
+    if (result.status === false) {
+      toast.error(result.error_message)
+    }else {
+      router.push('/checkout')
+    }   
+  }
 
   return (
     <Box
@@ -259,7 +269,7 @@ const CartComponent = ({ handleCancel, setId }) => {
             setLoading(true);
             if (isLogged_in) {
               setLoading(false);
-              router.push('/checkout');
+              checkout()
             } else {
               toast.error('You need to be logged in');
               setLoading(false);

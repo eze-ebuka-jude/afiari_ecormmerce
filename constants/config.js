@@ -70,7 +70,7 @@ const API_ROUTES = {
     method: 'GET',
   },
   allCategories: {
-    route: 'Lookup/product-categories',
+    route: 'Lookup/afiari-store/product-categories',
     method: 'GET',
   },
   allGeneralMarket: {
@@ -160,6 +160,14 @@ const API_ROUTES = {
   },
   getStores: {
     route: 'Store/get/stores-in-location',
+    method: 'GET'
+  },
+  // getStores: {
+  //   route: 'Store',
+  //   method: 'GET'
+  // },
+  getStoreById: {
+    route: 'Store',
     method: 'GET'
   },
   getStoreProductsById: {

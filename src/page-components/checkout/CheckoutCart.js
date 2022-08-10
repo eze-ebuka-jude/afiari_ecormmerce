@@ -29,6 +29,7 @@ import {
   handleDelete,
 } from '../../redux/cart/cartAction';
 import { useRouter } from 'next/router';
+import Spinner from '../../../components/Spinner';
 
 import { toast } from 'react-toastify';
 // import {} from '../../../pages/paystack'
@@ -58,7 +59,7 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-function CheckoutCart({ handleCheckOut }) {
+function CheckoutCart({ handleCheckOut, loading }) {
   const { cart } = useSelector((state) => state.cart);
   const classes = useStyles();
   const {
@@ -85,38 +86,52 @@ function CheckoutCart({ handleCheckOut }) {
 
   const [disable, setDisable] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+  const [orderNumber, setOrderNumber] = useState('');
+  const [masterId, setMasterId] = useState('');
+  
 
-  const { api_error, country, email, password, loading, isLogged_in } =
+  const { api_error, country, email, password, isLogged_in } =
     useSelector((state) => state?.auth);
 
   const dispatch = useDispatch();
 
   const router = useRouter();
 
-  const orderNumber = order_number?.[0]?.order_number;
 
   const totalAmount = order_number?.[0]?.total_cost;
 
   // hhh
   const finalAmount = Math.round(+totalAmount?.replace(/,/g, '') * 100);
 
-  const masterID = order_number?.[0]?.order_master_id;
+ 
 
-  const data = {
-    paymentType: selectedPayment,
-    shippingAddress: selectedAddress.id,
-    masterRecordId: masterID,
-  };
+
+  // const data = {
+  //   paymentType: selectedPayment,
+  //   shippingAddress: selectedAddress.id,
+  //   // masterRecordId: masterID,
+  // };
 
   // let verifyStatus;
   // if (typeof window !== 'undefined') {
   //   verifyStatus = JSON.parse(localStorage.getItem('verify_status'));
   // }
 
+  useEffect(() => {
+    setOrderNumber(order_number?.[0]?.order_number)
+    setMasterId(order_number?.[0]?.order_master_id)
+  },[order_number])
+
   const handleplaceOrder = () => {
-    location.replace(
-      `/paystack?orderNumber=${orderNumber}&paymentType=${selectedPayment}&shippingAddress=${selectedAddress.id}&masterRecordId=${masterID}&userEmail=${email}`
-    );
+    console.log("Order Number Check", orderNumber, masterId)
+    if (orderNumber === undefined || masterId === undefined) {
+      toast.error('Something went wrong')
+    }else {
+      location.replace(
+        `/paystack?orderNumber=${orderNumber}&paymentType=${selectedPayment}&shippingAddress=${selectedAddress.id}&masterRecordId=${masterId}&userEmail=${email}`
+      );
+    }
+    
   };
 
   const handlePayNow = () => {
@@ -166,6 +181,7 @@ function CheckoutCart({ handleCheckOut }) {
 
   return (
     <>
+    {loading && (<Spinner />)}
       <Box
         sx={{
           marginBottom: '15rem',
