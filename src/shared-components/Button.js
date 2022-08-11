@@ -22,6 +22,7 @@ export const ButtonSmall = ({
   isLoading = false,
   className,
   disabled,
+  padding,
 }) => {
   return (
     <Button
@@ -41,6 +42,7 @@ export const ButtonSmall = ({
           color: '#fff',
           border: '1px solid #0A503D',
         },
+        padding: {padding}
       }}
       href={href}
       className={className}
