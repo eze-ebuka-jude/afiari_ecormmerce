@@ -1,7 +1,7 @@
-import { Box, Divider, Typography } from '@mui/material';
+import { Box, Divider, Typography, Button } from '@mui/material';
 import Image from 'next/image';
 import React, { useState, Fragment } from 'react';
-import { ButtonSmall, Button } from '../../src/shared-components/Button';
+import { ButtonSmall } from '../../src/shared-components/Button';
 import styles from '../../styles/Profile.module.css';
 import leftArrow from '../../public/leftArrow.svg';
 import rightArrow from '../../public/rightArrow.svg';

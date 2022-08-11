@@ -40,11 +40,21 @@ Where can I buy foodstuff near me,
 Foodstuff shop,
 Foodstuff market in Lagos"
         />
-        <meta content='Afiari - Afiari is your best shop to buy food items anytime' />
-        <meta property='og:image' content="https://uploads.afiari.com/images/afiari_social_banner.png" />
-        <meta property='og:description' content="Access our Afiari food market and grocery stores close to you where you can buy foodstuff and groceries from the comfort of your home or office"/>
-        <meta property='og:url' content='afiari.com'/>
 
+        <meta content="Afiari - Afiari is your best shop to buy food items anytime" />
+        <meta
+          name="viewport"
+          content="minimum-scale=1, initial-scale=1, width=device-width, shrink-to-fit=no, user-scalable=no, viewport-fit=cover"
+        />
+        <meta
+          property="og:image"
+          content="https://uploads.afiari.com/images/afiari_social_banner.png"
+        />
+        <meta
+          property="og:description"
+          content="Access our Afiari food market and grocery stores close to you where you can buy foodstuff and groceries from the comfort of your home or office"
+        />
+        <meta property="og:url" content="afiari.com" />
       </Head>
 
       <Provider store={store}>
@@ -56,7 +66,7 @@ Foodstuff market in Lagos"
 
               <Portal elemId="modal">
                 {/* {(<StoresAroundYou newStore={searchNewStore} />)} */}
-                {(<StoresAroundYou />)}
+                {<StoresAroundYou />}
               </Portal>
             </ProtectedRoutes>
           </AuthProvider>
@@ -65,20 +75,20 @@ Foodstuff market in Lagos"
       </Provider>
 
       {/* <!-- Global site tag (gtag.js) - Google Analytics --> */}
-      <Script strategy="afterInteractive" src="https://www.googletagmanager.com/gtag/js?id=G-YDBXXY5PPK" />
+      {/* <Script
+        strategy="afterInteractive"
+        src="https://www.googletagmanager.com/gtag/js?id=G-YDBXXY5PPK"
+      /> */}
 
-      <Script id="google-analytics" strategy="afterInteractive">
-        {
-          `
+      {/* <Script id="google-analytics" strategy="afterInteractive">
+        {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
 
             gtag('config', 'G-YDBXXY5PPK');
-          `
-        }
-      </Script>
-
+          `}
+      </Script> */}
 
       {/* <!-- Meta Pixel Code --> */}
       {/* <Script strategy="afterInteractive">
