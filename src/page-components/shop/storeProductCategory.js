@@ -19,7 +19,7 @@ import {
   } from '../../redux/stores/storesActions';
   
   const StoreProductCategory = ({setIsLoading}) => {
-    const { categories } = useSelector((state) => state.stores);
+    const { productCategories } = useSelector((state) => state.stores);
   
     const { country } = useSelector((state) => state.auth);
   
@@ -147,7 +147,7 @@ import {
               }}
             />
           </ListItem>
-          {categories.map((item) => (
+          {productCategories.map((item) => (
             <ListItem
               sx={{
                 cursor: 'pointer',

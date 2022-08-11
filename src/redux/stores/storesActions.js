@@ -74,6 +74,7 @@ export const getAllStoreCategories = () => async (dispatch) => {
       });
     }
   } catch (error) {
+    console.log(error)
   }
 };
 
