@@ -4,7 +4,7 @@ const initialState = {
   isLoading: false,
   countries: [],
   // product: [],
-  productCategory: [],
+  // productCategory: [],
   categories: [],
   singleProduct: [],
   meta_data: {},
@@ -61,10 +61,10 @@ const reducer = (state = initialState, action) => {
         ...state,
         singleProduct: action?.payload?.product,
       };
-    case StoreTypes.GET_ALL_STORE_CATEGORIES:
+    case StoreTypes.GET_ALL_CATEGORIES:
       return {
         ...state,
-        productCategories: action.payload,
+        categories: action.payload,
       };
     case StoreTypes.GET_SELECTED_CATEGORY:
       return {

@@ -72,8 +72,7 @@ function Notification() {
             // border: '1px solid red',
           }}
         >
-          <Typography sx={{ textAlign: 'center'}}>No Notifications Found!</Typography>
-          {/* <Image
+          <Image
             src="/data.svg"
             alt="profile"
             width={32}
@@ -85,23 +84,22 @@ function Notification() {
           </Typography>
           <IconButton>
             <Close fontSize="14px" marginLeft="20px" />
-          </IconButton> */}
+          </IconButton>
         </Box>
       ) : (
         <Box
           component="div"
           sx={{
             display: 'flex',
-            textAlign: 'center',
-            justifyContent: 'center',
+            alignItems: 'center',
+            justifyContent: '',
             width: '100%',
             background: ' #BFF0E3',
             padding: { xs: '49px 30px' },
             // border: '1px solid red',
           }}
         >
-          <Typography>No Notifications Found!</Typography>
-          {/* <Image
+          <Image
             src="/data.svg"
             alt="profile"
             width={32}
@@ -114,7 +112,7 @@ function Notification() {
           </Typography>
           <IconButton>
             <Close fontSize="14px" />
-          </IconButton> */}
+          </IconButton>
         </Box>
       )}
     </Box>
