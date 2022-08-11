@@ -124,9 +124,9 @@ export default function StoresAroundYou(props) {
         latitude: location.coords.latitude,
         query,
         useQuery: false
-      })).then(
+      })).then(() => {
         setIsLoading(false)
-      )
+      })
     }
     setPending(false);
   };
@@ -151,7 +151,7 @@ export default function StoresAroundYou(props) {
 
   // GET INITIAL USER LOCATION
   useEffect(() => {
-
+    if(storeState === true) return
     if(!toggleModalState) return
     if (navigator.geolocation) {
       navigator.permissions.query({
@@ -189,7 +189,7 @@ export default function StoresAroundYou(props) {
       });
       setPending(false);
     }
-  }, [toggleModalState]);
+  }, [toggleModalState, storeState]);
 
  
 

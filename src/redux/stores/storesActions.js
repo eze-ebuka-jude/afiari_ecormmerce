@@ -58,22 +58,23 @@ export const getAllCountries = () => async (dispatch) => {
   }
 };
 
-export const getAllCategories = () => async (dispatch) => {
+export const getAllStoreCategories = () => async (dispatch) => {
   try {
     dispatch(setIsLoading(true));
     const response = await httpRequest({
-      url: API_ROUTES.allCategories.route,
-      method: API_ROUTES.allCategories.method,
+      url: API_ROUTES.allStoreCategories.route,
+      method: API_ROUTES.allStoreCategories.method,
       needToken: false,
     });
 
     if (response?.status === true) {
       dispatch({
-        type: StoreTypes?.GET_ALL_CATEGORIES,
+        type: StoreTypes?.GET_ALL_STORE_CATEGORIES,
         payload: response.result,
       });
     }
   } catch (error) {
+    console.log(error)
   }
 };
 
