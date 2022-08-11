@@ -101,26 +101,29 @@ import {
             maxHeight: '300px',
             overflowY: 'auto',
             overflowX: 'hidden',
-            marginTop: '0 !important'
+            marginTop: '0 !important',
           }}
           className={styles.cart__warraper}
         >
+          <br />
+          <br />
           <ListItem
             sx={{
               cursor: 'pointer',
               background: '#fff',
+              marginTop: '250px',
               color: selected === 'all' ? '#0A503D' : '#3a3a3a',
               // fontWeight: selected === item.id ? '800' : 'normal',
               // fontSize: selected === item.id ? '20rem' : '30px',
               '&:hover': {
                 backgroundColor: '#fff',
-                color: selected === "all" ? '#0A503D' : '#3a3a3a',
+                color: selected === 'all' ? '#0A503D' : '#3a3a3a',
                 transform: 'scale(2rem)',
                 fontSize: '40px',
               },
             }}
             className={
-              selected === "all"
+              selected === 'all'
                 ? styles.shop__filter__list__active
                 : styles.shop__filter__list
             }
@@ -130,15 +133,15 @@ import {
                 localStorage.getItem('selectedCountry')
               );
               const storeId = router.query.id;
-              setSelected("all");
-              dispatch(setSelectedCategory(""));
+              setSelected('all');
+              dispatch(setSelectedCategory(''));
               dispatch(setSearched(false));
               setIsLoading(true);
-              dispatch(getAllStoreProducts(storeId, 1))
+              dispatch(getAllStoreProducts(storeId, 1));
             }}
           >
             <ListItemText
-              primary='All Products'
+              primary="All Products"
               classes={{
                 primary:
                   selected === 'all'
@@ -175,7 +178,9 @@ import {
                 const storeId = router.query.id;
                 setSelected(item.id);
                 setIsLoading(true);
-                dispatch(getStoreProductsByCategory(countryId.id, item.id, storeId));
+                dispatch(
+                  getStoreProductsByCategory(countryId.id, item.id, storeId)
+                );
                 dispatch(setSelectedCategory(item.item_value));
                 dispatch(setSearched(false));
               }}

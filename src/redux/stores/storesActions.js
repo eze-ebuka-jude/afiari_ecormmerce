@@ -54,16 +54,15 @@ export const getAllCountries = () => async (dispatch) => {
         payload: response.result,
       });
     }
-  } catch (error) {
-  }
+  } catch (error) {}
 };
 
-export const getAllCategories = () => async (dispatch) => {
+export const getAllStoreCategories = () => async (dispatch) => {
   try {
     dispatch(setIsLoading(true));
     const response = await httpRequest({
-      url: API_ROUTES.allCategories.route,
-      method: API_ROUTES.allCategories.method,
+      url: API_ROUTES.allStoreCategories.route,
+      method: API_ROUTES.allStoreCategories.method,
       needToken: false,
     });
 
@@ -73,8 +72,7 @@ export const getAllCategories = () => async (dispatch) => {
         payload: response.result,
       });
     }
-  } catch (error) {
-  }
+  } catch (error) {}
 };
 
 // export const getProductsByCategory =
@@ -99,7 +97,7 @@ export const getAllCategories = () => async (dispatch) => {
 //         });
 //       }
 //     } catch (error) {
-//    
+//
 //     }
 //   };
 
@@ -131,12 +129,10 @@ export const getSingleProduct =
       if (reviewResponse?.status === true) {
         dispatch({
           type: StoreTypes?.SET_SHOULD_REVIEW,
-          payload:  reviewResponse.result[0],
+          payload: reviewResponse.result[0],
         });
       }
-    } catch (error) {
-
-    }
+    } catch (error) {}
   };
 
 export const saveTestimony = (data) => async (dispatch) => {
@@ -149,15 +145,13 @@ export const saveTestimony = (data) => async (dispatch) => {
       body: { ...data },
     });
 
-
     if (response?.status === true) {
       dispatch({
         type: StoreTypes?.SAVE__TESTIMONY,
         payload: response,
       });
     }
-  } catch (error) {
-  }
+  } catch (error) {}
 };
 
 export const getTestimony = () => async (dispatch) => {
@@ -174,18 +168,15 @@ export const getTestimony = () => async (dispatch) => {
         payload: response.result,
       });
     }
-  } catch (error) {
-  }
+  } catch (error) {}
 };
 
 export const getSearchProduct =
-  (text, country, page_number) => async (dispatch) => {
+  (storeId, text, country, page_number) => async (dispatch) => {
     try {
       dispatch(setIsLoading(true));
       const response = await httpRequest({
-        url: `${
-          API_ROUTES?.searchProduct?.route + text
-        }&service_country=${country}&page_number=${page_number}`,
+        url: `${API_ROUTES?.searchStoreProduct?.route}${storeId}?service_country=${country}&page_number=${page_number}&search_text=${text}`,
         method: API_ROUTES?.searchProduct.method,
       });
 
@@ -195,12 +186,10 @@ export const getSearchProduct =
           payload: {
             product: response.result,
             data: response?.meta_data,
-          }
+          },
         });
       }
-    } catch (error) {
-
-    }
+    } catch (error) {}
   };
 
 export const setSearched = (searched) => async (dispatch) => {
@@ -216,59 +205,61 @@ export const setInitialMetaData = () => async (dispatch) => {
   });
 };
 
-export const getStores = ({ longitude, latitude, query, useQuery, pageNumber = 1 }) => async (dispatch) => {
+export const getStores =
+  ({ longitude, latitude, query, useQuery, pageNumber = 1 }) =>
+  async (dispatch) => {
+    try {
+      const result = await httpRequest({
+        url: useQuery
+          ? `${API_ROUTES?.searchStore?.route}?longitude=${longitude}&latitude=${latitude}&storeName=${query}`
+          : `${API_ROUTES?.getStores?.route}?longitude=${longitude}&latitude=${latitude}`,
+        // url: `${API_ROUTES?.getStores?.route}?page_number=${pageNumber}`,
+        // url: `${API_ROUTES?.getStores?.route}?longitude=1&latitude=1`,
+        method: API_ROUTES?.getStores?.method,
+        needToken: false,
+      });
 
-  try {
+      if (result && result?.status == true) {
+        dispatch({
+          type: StoreTypes?.GET_STORES,
+          payload: result?.result,
+        });
+      } else {
+        toast.error(result.err_message);
+      }
+    } catch (error) {}
+  };
+
+export const getStoreById =
+  ({ id }) =>
+  async (dispatch) => {
     const result = await httpRequest({
-      url: useQuery ? 
-        `${API_ROUTES?.searchStore?.route}?longitude=${longitude}&latitude=${latitude}&storeName=${query}` 
-        : `${API_ROUTES?.getStores?.route}?longitude=${longitude}&latitude=${latitude}`,
-      // url: `${API_ROUTES?.getStores?.route}?page_number=${pageNumber}`,
-      // url: `${API_ROUTES?.getStores?.route}?longitude=1&latitude=1`,
-      method: API_ROUTES?.getStores?.method,
+      url: `${API_ROUTES?.getStoreById?.route}/${id}`,
+      method: API_ROUTES.getStoreById.method,
       needToken: false,
     });
 
-    if (result && result?.status == true) {
+    if (result?.status === true && result?.result && result?.result?.length) {
       dispatch({
-        type: StoreTypes?.GET_STORES,
-        payload: result?.result,
+        type: StoreTypes?.GET_STORE_BY_ID,
+        payload: result?.result[0],
       });
-    }else {
-      toast.error(result.err_message)
     }
-  } catch (error) {
-  }
-};
-
-export const getStoreById = ({ id }) => async(dispatch) => {
-  const result = await httpRequest({
-    url: `${API_ROUTES?.getStoreById?.route}/${id}`,
-    method: API_ROUTES.getStoreById.method,
-    needToken: false,
-  })
-
-  if (result?.status === true && result?.result && result?.result?.length) {
-    dispatch({
-      type: StoreTypes?.GET_STORE_BY_ID,
-      payload: result?.result[0]
-    });
-  }
-}
+  };
 
 export const toggleModal = () => (dispatch) => {
   dispatch({
-    type: StoreTypes.TOGGLE_MODAL
+    type: StoreTypes.TOGGLE_MODAL,
   });
-}
+};
 
 export const getSuggestions = (query) => async (dispatch) => {
   let result = await fetch(`${`/api/places/suggestions?query=${query}`}`);
-  result = await result.json()
-  
+  result = await result.json();
+
   dispatch({
     type: StoreTypes.STORE_SUGGESTIONS,
-    payload: result
+    payload: result,
   });
 };
 
@@ -292,12 +283,8 @@ export const getAllStoreProducts =
           },
         });
       }
-      
-    } catch (error) {
-
-    }
+    } catch (error) {}
   };
- 
 
 export const getStoreProductsByCategory =
   (country_id, category_id, storeId, pageNumber = 1) =>
@@ -320,17 +307,13 @@ export const getStoreProductsByCategory =
           },
         });
       }
-    } catch (error) {
-
-    }
+    } catch (error) {}
   };
-
 
 // import * as StoreTypes from './storeTypes';
 // import { httpRequest } from '../../https/http';
 // import { toast } from 'react-toastify';
 // import { API_ROUTES } from '../../../constants/config';
-
 
 // export const getStores = ({ longitude, latitude, query, useQuery }) => async (dispatch) => {
 //   try {
@@ -341,7 +324,6 @@ export const getStoreProductsByCategory =
 //       needToken: false,
 //     });
 
-
 //     if (result && result?.status == true) {
 //       dispatch({
 //         type: StoreTypes?.GET_STORES,
@@ -351,7 +333,7 @@ export const getStoreProductsByCategory =
 //       toast.error(result.err_message)
 //     }
 //   } catch (error) {
-//  
+//
 //   }
 // };
 
@@ -364,7 +346,7 @@ export const getStoreProductsByCategory =
 // export const getSuggestions = (query) => async (dispatch) => {
 //   let result = await fetch(`${`/api/places/suggestions?query=${query}`}`);
 //   result = await result.json()
-  
+
 //   dispatch({
 //     type: StoreTypes.STORE_SUGGESTIONS,
 //     payload: result
@@ -392,7 +374,7 @@ export const getStoreProductsByCategory =
 //         });
 //       }
 //     } catch (error) {
-//    
+//
 //     }
 //   };
 
@@ -418,7 +400,7 @@ export const getStoreProductsByCategory =
 //         });
 //       }
 //     } catch (error) {
-//    
+//
 //     }
 //   };
 
@@ -443,6 +425,6 @@ export const getStoreProductsByCategory =
 //         });
 //       }
 //     } catch (error) {
-//    
+//
 //     }
 //   };

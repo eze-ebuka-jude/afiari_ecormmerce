@@ -33,6 +33,7 @@ import {
   setSearched,
   getStoreById,
   setInitialMetaData,
+  getAllStoreCategories,
 } from '../../src/redux/stores/storesActions';
 import Spinner from '../../components/Spinner';
 import { handleDelete, setIsLoading } from '../../src/redux/cart/cartAction';
@@ -208,7 +209,8 @@ function Shop() {
     if (val.trim() === '') return;
     const pageNumber = 1;
     setIsLoading(true);
-    dispatch(getSearchProduct(query, country, pageNumber));
+    const storeId = router.query.id
+    dispatch(getSearchProduct(storeId, query, country, pageNumber));
   };
 
   useEffect(() => {
@@ -217,9 +219,9 @@ function Shop() {
       const storeId = router.query.id;
       // const categoryId = router.query.id;
       dispatch(getAllStoreProducts(storeId, pageNumber));
-      dispatch(getStoreProductsByCategory(storeId));
+      // dispatch(getStoreProductsByCategory(storeId));
       // dispatch(getSearchProduct('', country, page_index));
-      // dispatch(getProductCategory(item));
+      dispatch(getAllStoreCategories());
     }
   }, [router]);
 
@@ -230,8 +232,10 @@ function Shop() {
       setSearchFieldLoaded(false);
       dispatch(setSearched(false));
       const pageNumber = 1;
-      const storeId = router.query.id;
-      dispatch(getAllStoreProducts(storeId, pageNumber));
+      if (router.asPath !== router.route) {
+        const storeId = router.query.id;
+        dispatch(getAllStoreProducts(storeId, pageNumber));
+      }
     }
   }, [val]);
 

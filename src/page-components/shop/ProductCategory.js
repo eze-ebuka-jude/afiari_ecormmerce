@@ -87,7 +87,7 @@ const ProductCategory = ({setIsLoading}) => {
           maxHeight: '300px',
           overflowY: 'auto',
           overflowX: 'hidden',
-          marginTop: '0 !important'
+          marginTop: '0 !important',
         }}
         className={styles.cart__warraper}
       >
@@ -100,13 +100,14 @@ const ProductCategory = ({setIsLoading}) => {
             // fontSize: selected === item.id ? '20rem' : '30px',
             '&:hover': {
               backgroundColor: '#fff',
-              color: selected === "all" ? '#0A503D' : '#3a3a3a',
+              color: selected === 'all' ? '#0A503D' : '#3a3a3a',
               transform: 'scale(2rem)',
               fontSize: '40px',
+              marginTop: '250px',
             },
           }}
           className={
-            selected === "all"
+            selected === 'all'
               ? styles.shop__filter__list__active
               : styles.shop__filter__list
           }
@@ -115,15 +116,15 @@ const ProductCategory = ({setIsLoading}) => {
             const countryId = JSON.parse(
               localStorage.getItem('selectedCountry')
             );
-            setSelected("all");
-            dispatch(setSelectedCategory(""));
+            setSelected('all');
+            dispatch(setSelectedCategory(''));
             dispatch(setSearched(false));
             setIsLoading(true);
-            dispatch(getAllProducts(countryId?.id, 1))
+            dispatch(getAllProducts(countryId?.id, 1));
           }}
         >
           <ListItemText
-            primary='All Products'
+            primary="All Products"
             classes={{
               primary:
                 selected === 'all'

@@ -152,36 +152,42 @@ export default function StoresAroundYou(props) {
 
   // GET INITIAL USER LOCATION
   useEffect(() => {
-
-    if(!toggleModalState) return
+    if (!toggleModalState || storeState) return;
     if (navigator.geolocation) {
-      navigator.permissions.query({
-        name: 'geolocation'
-      })
-      .then(function(result) {
-        if (result.state == 'denied') {
-          setAccessInfo({
-            ...{
-              browserAccess: true,
-              statusMessage: 'Enable geolocation to use this feature.',
-              userResponse: false,
-              retryable: false,
-            }
-          })
-          setPending(false)
-        } else {
-          setAccessInfo({...{
-            browserAccess: null,
-            statusMessage: 'Please, click the allow button at the top to continue',
-            userResponse: null
-          }})
-          setPending(true)
-          navigator.geolocation.getCurrentPosition(handleLocationResponse, handleLocationDecline);
-        }    
-      });
+      navigator.permissions
+        .query({
+          name: 'geolocation',
+        })
+        .then(function (result) {
+          if (result.state == 'denied') {
+            setAccessInfo({
+              ...{
+                browserAccess: true,
+                statusMessage: 'Enable geolocation to use this feature.',
+                userResponse: false,
+                retryable: false,
+              },
+            });
+            setPending(false);
+          } else {
+            setAccessInfo({
+              ...{
+                browserAccess: null,
+                statusMessage:
+                  'Please, click the allow button at the top to continue',
+                userResponse: null,
+              },
+            });
+            setPending(true);
+            navigator.geolocation.getCurrentPosition(
+              handleLocationResponse,
+              handleLocationDecline
+            );
+          }
+        });
     } else {
       setAccessInfo({
-        ...{ 
+        ...{
           browserAccess: false,
           statusMessage: 'Geolocation is not supported by this browser.',
           userResponse: null,
@@ -190,7 +196,7 @@ export default function StoresAroundYou(props) {
       });
       setPending(false);
     }
-  }, [toggleModalState]);
+  }, [toggleModalState, storeState]);
 
  
   // useEffect(() => {

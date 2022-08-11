@@ -7,7 +7,7 @@ import {
   InputBase,
 } from '@mui/material';
 import { Search, Clear } from '@mui/icons-material';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Select from 'react-select';
 import Footer from '../../src/page-components/Footer';
 import ShopCard from '../../src/page-components/shop/ShopCard';
@@ -31,6 +31,7 @@ import {
   getSearchProduct,
   setSearched,
   setInitialMetaData,
+  getAllCategories
 } from '../../src/redux/general/generalAction';
 import Spinner from '../../components/Spinner';
 import { handleDelete, setIsLoading } from '../../src/redux/cart/cartAction';
@@ -59,6 +60,7 @@ function Shop() {
   const [isLoading, setIsLoading] = useState(false);
   const [pageload, setPageload] = useState(false);
   const [searchFieldLoaded, setSearchFieldLoaded] = useState(false);
+  const searchRef = useRef()
 
   const { page_size, number_of_pages, page_index, total_count } = metaData;
 
@@ -206,6 +208,7 @@ function Shop() {
   useEffect(() => {
     const countryId = JSON.parse(localStorage.getItem('selectedCountry'));
     const pageNumber = 1;
+    dispatch(getAllCategories());
     dispatch(getAllProducts(countryId?.id, pageNumber));
     dispatch(setUserCountry(countryId?.id));
     // dispatch(getSearchProduct('', country, page_index));
@@ -226,6 +229,28 @@ function Shop() {
    useEffect(() => {
      setIsLoading(false)
    }, [product, searched, productCategory]);
+  
+  const handleSearchKeyPress = (event) => {
+    console.log(event.keyCode)
+    if (event.keyCode === 13) {
+      search
+    }
+    
+  }
+
+  useEffect(() => {
+    if (searchRef.current) {
+      searchRef.current.addEventListener('keypress', handleSearchKeyPress);
+    }
+    () => {
+      if (searchRef.current) {
+        searchRef.current.removeEventListener(
+          'keypress',
+          handleSearchKeyPress
+        );
+      }
+    };
+  }, [searchRef.current]);
 
   return (
     <Box
@@ -377,7 +402,7 @@ function Shop() {
           >
             {/* ////////////////////////// SEARCH TEXTAREA ////////////////// */}
             <Paper
-              component="form"
+              component="div"
               sx={{
                 p: '2px 4px',
                 display: 'flex',
@@ -389,6 +414,7 @@ function Shop() {
               }}
             >
               <InputBase
+                ref={searchRef}
                 sx={{ ml: 1, flex: 1 }}
                 placeholder="Search for food item"
                 inputProps={{ 'aria-label': 'Search for food item' }}

@@ -120,7 +120,8 @@ const ShopStoreCard = ({ isLoading, setIsLoading, query }) => {
   const goto = (page) => {
     setPageNumber(page)
     if (currentPaginationType === PAGE_SCENERIOS.SEARCH) {
-      dispatch(getSearchProduct(query, country, page));
+      const storeId = router.query.id
+      dispatch(getSearchProduct(storeId, query, country, page));
     } else if (currentPaginationType === PAGE_SCENERIOS.CATEGORY) {
       dispatch(getStoreProductsByCategory(country, currentCategory, page));
     } else {
