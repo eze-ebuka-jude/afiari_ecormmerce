@@ -91,10 +91,6 @@ function ProductDetail() {
     toast.success('Thank you for your feedback');
   };
 
-  useEffect(() => {
-    console.log("some", shouldReview)
-  }, [shouldReview])
-
   // const addToCart = () => {
   //   const data = {
   //     country: country,
@@ -128,7 +124,6 @@ function ProductDetail() {
   //     dispatch(addCart(data2));
   //   }
 
-  //   // console.log(data.product);
   //   // if (isLogged_in) {
 
   //   //   //   dispatch(addCart(country, id));
@@ -137,7 +132,6 @@ function ProductDetail() {
   //   // }
   // };
 
-  // console.log(product);
 
   return (
     <Box>

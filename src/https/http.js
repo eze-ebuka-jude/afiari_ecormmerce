@@ -90,8 +90,6 @@ export const httpRequest = async (params) => {
 
           window.location.href = '/login';
         }
-
-        // console.log(result);
       }
     }
 
@@ -111,8 +109,6 @@ export const httpRequest = async (params) => {
 
       return result;
     }
-
-    // console.log(res);
     if (res.status === 200) {
       const response = await res.text();
       result = JSON.parse(response);
@@ -121,7 +117,6 @@ export const httpRequest = async (params) => {
 
 
   } catch (error) {
-    console.log("error", error)
   }
 };
 
@@ -134,10 +129,7 @@ const getHeaders = (token, needToken) => {
 const confirmRestriction = (routes, url) => {
   let isUnrestricted = false
   routes.forEach((route) => {
-    console.log(route, url)
-    console.log(new RegExp(route).test(url))
     if(new RegExp(route).test(url)) isUnrestricted = true
   })
-  console.log("SUPERMAN", isUnrestricted)
   return isUnrestricted
 }

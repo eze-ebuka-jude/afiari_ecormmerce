@@ -66,10 +66,6 @@ function CheckOutPaymentMethod({ handleModal }) {
 
   const { country, email } = useSelector((state) => state.auth);
 
-  console.log(email);
-
-  console.log(selectedAddress, selectedPayment);
-
   const dispatch = useDispatch();
 
   const orderNumber = order_number?.[0]?.order_number;
@@ -79,11 +75,8 @@ function CheckOutPaymentMethod({ handleModal }) {
   // hhh
   const finalAmount = Math.round(+totalAmount?.replace(/,/g, '') * 100);
 
-  console.log(ref);
-
   // you can call this function anything
   const onSuccess = (reference) => {
-    console.log(reference);
     localStorage.removeItem('ref');
   };
 
@@ -115,8 +108,6 @@ function CheckOutPaymentMethod({ handleModal }) {
         if (typeof window !== 'undefined') {
           verify = JSON.parse(localStorage.getItem('verify_status'));
         }
-
-        console.log(verify);
         //debugger;
         if (verify === true) {
           toast.success('Payment received proceed to place order');
@@ -129,8 +120,6 @@ function CheckOutPaymentMethod({ handleModal }) {
       // any action that you want to perform after payment is succesfull
 
       onSuccess(reference);
-      console.log('success');
-      // console.log(config);
     },
 
     onClose: () => {

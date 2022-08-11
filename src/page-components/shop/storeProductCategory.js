@@ -178,8 +178,6 @@ import {
                 dispatch(getStoreProductsByCategory(countryId.id, item.id, storeId));
                 dispatch(setSelectedCategory(item.item_value));
                 dispatch(setSearched(false));
-                // setIsLoading(false);
-                console.log(item.id)
               }}
             >
               <ListItemText

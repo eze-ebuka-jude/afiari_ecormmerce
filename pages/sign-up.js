@@ -44,7 +44,6 @@ const SignUp = () => {
   } = useSelector((state) => state.auth);
   const router = useRouter();
 
-  console.log(existing_emails);
 
   const emails = existing_emails?.result;
 
@@ -70,7 +69,6 @@ const SignUp = () => {
   useEffect(() => {
     const listener = event => {
       if (event.code === "Enter" || event.code === "NumpadEnter") {
-        console.log("Enter key was pressed. Run your function.");
         event.preventDefault();
         // callMyFunction();
         handleSubmit(event)
@@ -104,8 +102,6 @@ const SignUp = () => {
         if (typeof window !== 'undefined') {
           signupMessage = JSON.parse(localStorage.getItem('signupMessage'));
         }
-
-        console.log(signupMessage);
 
         if (signupMessage.status === true) {
           toast.success(signupMessage.success_message);

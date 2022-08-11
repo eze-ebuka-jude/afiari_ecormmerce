@@ -49,7 +49,6 @@ function AuthProvider({ children }) {
         payload: true,
       });
     } else {
-      console.log("no token found ==========")
     }
     let PageNumber = 1;
 

@@ -123,7 +123,6 @@ function CheckoutCart({ handleCheckOut, loading }) {
   },[order_number])
 
   const handleplaceOrder = () => {
-    console.log("Order Number Check", orderNumber, masterId)
     if (orderNumber === undefined || masterId === undefined) {
       toast.error('Something went wrong')
     }else {
@@ -150,7 +149,6 @@ function CheckoutCart({ handleCheckOut, loading }) {
   //       if (typeof window !== 'undefined') {
   //         orderStatus = JSON.parse(localStorage.getItem('orderStatus'));
   //       }
-  //       console.log(orderStatus);
   //       if (orderStatus.status === false) {
   //         toast.error(orderStatus.error_message);
   //         localStorage.setItem('verify_status', false);

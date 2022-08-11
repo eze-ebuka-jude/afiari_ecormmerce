@@ -27,7 +27,6 @@ const Login = () => {
   const submitButton = useRef()
   const router = useRouter();
   const path = router.query;
-  // console.log(path);
   const [showpassword, setShowpassword] = useState(false);
 
   // useEffect(() => {
@@ -49,7 +48,6 @@ const Login = () => {
   useEffect(() => {
     const listener = event => {
       if (event.code === "Enter" || event.code === "NumpadEnter") {
-        console.log("Enter key was pressed. Run your function.");
         event.preventDefault();
         // callMyFunction();
         onSubmit(event)
@@ -61,11 +59,6 @@ const Login = () => {
     };
   }, [email, password]);
 
-  useEffect(() => {
-    console.log(email, "=====", password)
-  }, [email,password]);
-
-
   const onSubmit = () => {
     document.querySelectorAll('input').forEach((input) => {input.blur()
     })
@@ -74,8 +67,6 @@ const Login = () => {
       password: password,
     };
 
-    console.log(submitButton, userData)
-
     // dispatch(login(userData));
     dispatch(logInUser(userData, router, path))
       .then(() => {
@@ -83,10 +74,8 @@ const Login = () => {
         if (typeof window !== 'undefined') {
           loginResult = JSON.parse(localStorage.getItem('loginResult'));
         }
-        console.log(loginResult);
 
         if (loginResult.status === false) {
-          console.log(loginResult.error_message)
           toast.error(loginResult.error_message);
         } else if (email === '' || password === '') {
           toast.error('Fields can not be empty');

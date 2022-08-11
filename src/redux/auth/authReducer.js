@@ -56,7 +56,6 @@ const reducer = (state = initialState, action) => {
       };
 
     case AuthTypes.SIGNUP_FAILED:
-      console.log(action.payload.status);
       return {
         ...state,
         isLogged_in: action.payload.status,

@@ -23,7 +23,7 @@ import Navbar from '../../src/shared-components/navbar/Navbar';
 import SearchNavbar from '../../src/shared-components/navbar/SearchNavbar';
 import { useRouter } from 'next/router';
 import { useDispatch, useSelector } from 'react-redux';
-import { getStores } from '../../src/redux/stores/storesActions'
+import { getStores } from '../../src/redux/stores/storesActions';
 import {
   getStoreProductsByCategory,
   setSelectedCategory,
@@ -45,9 +45,9 @@ function Shop() {
     categories,
     countries,
     meta_data: metaData,
-    storeProducts, 
+    storeProducts,
     storeProductCategory,
-    searched
+    searched,
   } = useSelector((state) => state.stores);
 
   const { country, loading } = useSelector((state) => state.auth);
@@ -66,9 +66,7 @@ function Shop() {
 
   const dispatch = useDispatch();
 
-  const { stores, store } = useSelector(
-    (state) => state.stores
-  )
+  const { stores, store } = useSelector((state) => state.stores);
 
   const categoriesOptions = () => {
     const newData = categories.map((category) => category);
@@ -169,14 +167,10 @@ function Shop() {
   };
 
   useEffect(() => {
-    setPageload(true)
-    const id = router.query.id
-    dispatch(getStoreById({ id })).then(() =>
-      setPageload(false)
-    )
-    console.log('jjjjdjdjdj')
-  }, [])
-
+    setPageload(true);
+    const id = router.query.id;
+    if (id) dispatch(getStoreById({ id })).then(() => setPageload(false));
+  }, [router]);
 
   const handleModal = (id) => {
     setShow(!show);
@@ -187,22 +181,18 @@ function Shop() {
     setShow(!show);
   };
 
-  const onChange = (selectedOption) => {  
-    setIsLoading(true)
+  const onChange = (selectedOption) => {
+    setIsLoading(true);
     const countryId = JSON.parse(localStorage.getItem('selectedCountry'));
     const storeId = router.query.id;
     setSelectedOption(selectedOption);
-    if(selectedOption.id === ALL_PRODUCT_ID){
+    if (selectedOption.id === ALL_PRODUCT_ID) {
       dispatch(setSelectedCategory(''));
       dispatch(setSearched(false));
       dispatch(getAllStoreProducts(storeId, 1));
     } else {
       dispatch(
-        getStoreProductsByCategory(
-          countryId.id,
-          selectedOption.id,
-          storeId,
-        )
+        getStoreProductsByCategory(countryId.id, selectedOption.id, storeId)
       );
       dispatch(setSelectedCategory(selectedOption.value));
     }
@@ -210,18 +200,16 @@ function Shop() {
 
   // CLEAR SEARCH FIELD ON BUTTON CLICKED
   const clearSearchField = () => {
-    setVal('')
+    setVal('');
   };
 
   // SEARCH
   const search = () => {
-    if(val.trim() === "") return
-     const pageNumber = 1;
+    if (val.trim() === '') return;
+    const pageNumber = 1;
     setIsLoading(true);
-    dispatch(getSearchProduct(query, country, pageNumber))
-  }
-
-  
+    dispatch(getSearchProduct(query, country, pageNumber));
+  };
 
   useEffect(() => {
     if (router.asPath !== router.route) {
@@ -229,12 +217,10 @@ function Shop() {
       const storeId = router.query.id;
       // const categoryId = router.query.id;
       dispatch(getAllStoreProducts(storeId, pageNumber));
-      dispatch(getStoreProductsByCategory(storeId))
-      console.log(loading);
+      dispatch(getStoreProductsByCategory(storeId));
       // dispatch(getSearchProduct('', country, page_index));
       // dispatch(getProductCategory(item));
     }
-    
   }, [router]);
 
   useEffect(() => {
@@ -249,13 +235,10 @@ function Shop() {
     }
   }, [val]);
 
-   useEffect(() => {
-     setIsLoading(false)
-   }, [storeProducts, searched, storeProductCategory]);
+  useEffect(() => {
+    setIsLoading(false);
+  }, [storeProducts, searched, storeProductCategory]);
 
-   useEffect(() => {
-    console.log(store)
-   }, [store])
 
   return (
     <Box
@@ -278,15 +261,19 @@ function Shop() {
           handleModal={handleModal}
         />
       )}
-      {pageload && <Spinner />}
-      {store ? (<Box
+      {pageload ? (
+        <Spinner />
+      ) : store ? (
+        <Box
           key={stores.id}
           className={styles.shop__header}
           sx={{
             display: 'flex',
+            positions: 'relative',
             flexDirection: 'row',
             alignItems: 'center',
-            justifyContent: { xs: 'center', md: 'space-evenly' },
+            justifyContent: { xs: 'center', md: 'flex-end' },
+            paddingRight: { xs: '20px', md: '40px' },
             width: '100%',
             height: { xs: '329px', md: '402px' },
             backgroundImage: { xs: 'url("/storeImg.svg")', md: 'none' },
@@ -316,21 +303,21 @@ function Shop() {
           <Box
             sx={{
               display: 'flex',
+              position: 'absolute',
+              left: '0px',
+              paddingLeft: { xs: '0px', md: '40px' },
+              paddingTop: { xs: '0px', md: '150px' },
               flexDirection: 'column',
-              justifyContent: { xs: 'center', md: 'space-evenly' },
-              width: { xs: '100%', md: '50%' },
+              justifyContent: { xs: 'center', md: 'flex-start' },
+              width: '100%',
               height: '600px',
-              lineHeight: '10px'
+              lineHeight: '10px',
             }}
           >
             {/* <ReactTypingEffect text={['Hello.', 'World!']} /> */}
 
             <ReactTypingEffect
-              text={[
-                store?.name,
-                store?.address
-              ]}
-              
+              text={[store?.name, store?.address]}
               cursorRenderer={(cursor) => <h1>{cursor}</h1>}
               className={styles.typing_text}
               speed={50}
@@ -374,30 +361,32 @@ function Shop() {
             <Box
               sx={{
                 display: 'flex',
-                justifyContent: 'space-between',
                 padding: '20px 20px 50px 0',
-                width: '100%'
+                width: '100%',
               }}
             >
               <Box
-              sx={{
+                sx={{
                   background: 'lightgrey',
                   width: { md: '200px', xs: '50px' },
                   height: { md: '200px', xs: '50px' },
                   objectFit: 'contain',
-                  boxShadow:
-                    '0px 4.16667px 8.33333px rgba(0, 0, 0, 0.08)',
+                  boxShadow: '0px 4.16667px 8.33333px rgba(0, 0, 0, 0.08)',
                   borderRadius: '50%',
+                  display: { xs: 'none', md: 'unset' },
                   // border: '1px solid black',
-                  
-                  overflow: 'hidden'
+
+                  overflow: 'hidden',
                 }}
               >
-                <img src={store.store_image_url} style={{ width: '100%', height: '100%' }} />
+                <img
+                  src={store.store_image_url}
+                  style={{ width: '100%', height: '100%' }}
+                />
               </Box>
               <Box
                 sx={{
-                  margin: '40px 0 10px 10px'
+                  margin: '40px 0 10px 10px',
                 }}
               >
                 <Typography
@@ -417,7 +406,7 @@ function Shop() {
                     height: { xs: '100%', md: 'auto' },
                     background: { xs: ' rgba(0, 34, 25, 0.824)', md: 'none' },
                     padding: { xs: '2rem', md: '0rem' },
-                    paddingTop: '100px'
+                    paddingTop: '100px',
                   }}
                 >
                   {store?.name}
@@ -438,7 +427,7 @@ function Shop() {
                     height: { xs: '100%', md: 'auto' },
                     background: { xs: ' rgba(0, 34, 25, 0.824)', md: 'none' },
                     padding: { xs: '2rem', md: '0rem' },
-                    paddingTop: '20px'
+                    paddingTop: '20px',
                   }}
                 >
                   {' '}
@@ -454,7 +443,7 @@ function Shop() {
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'flex-start',
-                width: '100%',
+                width: '50%',
               }}
             >
               {/* ////////////////////////// SEARCH TEXTAREA ////////////////// */}
@@ -484,10 +473,9 @@ function Shop() {
                   type="button"
                   sx={{ p: '10px' }}
                   aria-label="search"
-                  onClick={() => clearSearchField()}>
-                  {
-                    searchFieldLoaded ? <Clear /> : <Search />
-                  }
+                  onClick={() => clearSearchField()}
+                >
+                  {searchFieldLoaded ? <Clear /> : <Search />}
                 </IconButton>
               </Paper>
 
@@ -513,9 +501,12 @@ function Shop() {
           >
             <Image src={storeImg} alt="product" width={400} height={300} />
           </Box>
-        </Box>) : (
-          <Box><Typography>Store Not Found</Typography></Box>
-        )}
+        </Box>
+      ) : (
+        <Box>
+          <Typography>Store Not Found</Typography>
+        </Box>
+      )}
       <Box
         component="div"
         sx={{
@@ -526,8 +517,6 @@ function Shop() {
         }}
       >
         <StoreSideBoxComponent setIsLoading={setIsLoading} />
-
-        {/* //////////////////////////////////////////////// the filter and categories that only appear on mobile //////////////////////////////////////////////// */}
         <Box
           sx={{
             display: 'flex',
@@ -535,7 +524,6 @@ function Shop() {
             alignItems: 'center',
             justifyContent: 'center',
             width: '100%',
-            
           }}
         >
           <Box
@@ -546,7 +534,7 @@ function Shop() {
               justifyContent: 'space-around',
               // padding: '22px 0',
               width: '100%',
-              marginBottom: '1rem'
+              marginBottom: '1rem',
             }}
           >
             <Select
@@ -594,9 +582,13 @@ function Shop() {
               // margin: { md: '16px 0px 0px 29px', xs: '1rem 0' },
               border: '1px solid #E6E6E',
             }}
-         ></Divider>
+          ></Divider>
 
-          <ShopStoreCard isLoading={isLoading} query={query} setIsLoading={setIsLoading} />
+          <ShopStoreCard
+            isLoading={isLoading}
+            query={query}
+            setIsLoading={setIsLoading}
+          />
 
           {/* //////////////////////////////////////////////// the next and prev arrows //////////////////////////////////////////////// */}
 

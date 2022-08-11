@@ -35,13 +35,10 @@ const ShopStoreCard = ({ isLoading, setIsLoading, query }) => {
     currentPaginationType,
     currentCategory
   } = useSelector((state) => state?.stores);
-  console.log('searched');
 
   const { country, isLogged_in } = useSelector((state) => state?.auth);
 
   const [loading, setLoading] = useState(false);
-
-  console.log(isLoading);
 
   const { page_size, number_of_pages, page_index, total_count } = metaData;
 
@@ -64,11 +61,6 @@ const ShopStoreCard = ({ isLoading, setIsLoading, query }) => {
     displayedProduct = storeProductCategory;
   }
 
-  console.log(selectedCategory)
-
-  // if(query){
-  //   displayedProduct = searched
-  // }
 
   const displayStoreProducts = () => {
     const newData = displayedProduct.map((prod, index) => {
@@ -91,8 +83,6 @@ const ShopStoreCard = ({ isLoading, setIsLoading, query }) => {
     });
     return newData;
   };
-
-  console.log(displayStoreProducts())
 
   const searchedItems = () => {
     const newData = searched.map((prod, index) => {
@@ -194,8 +184,6 @@ const ShopStoreCard = ({ isLoading, setIsLoading, query }) => {
   //   } else {
   //     dispatch(addCart(data2));
   //   }
-
-  //   // console.log(data.product);
   //   // if (isLogged_in) {
 
   //   //   //   dispatch(addCart(country, id));
@@ -650,9 +638,6 @@ const ShopStoreCard = ({ isLoading, setIsLoading, query }) => {
             padding: '5px',
           }}
         >
-          {/* {console.log(
-            `Products ${startIndex} to ${endIndex} of ${total_count}`
-          )} */}
           {`Products ${startIndex} to ${endIndex} of ${total_count}`}
           {/* Products 1 to 7 of {total_count} */}
         </Typography>
@@ -667,6 +652,7 @@ const ShopStoreCard = ({ isLoading, setIsLoading, query }) => {
           }}
           onChange={(e) => goto(e.target.value)}
           value={Number(pageNumber)}
+          defaultValue={1}
         >
           {Array(number_of_pages)
             .fill()

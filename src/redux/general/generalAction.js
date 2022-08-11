@@ -55,7 +55,6 @@ export const getAllCountries = () => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -75,7 +74,6 @@ export const getAllCategories = () => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -100,7 +98,7 @@ export const getAllProducts =
         });
       }
     } catch (error) {
-      console.log(error);
+
     }
   };
 
@@ -115,8 +113,6 @@ export const getProductsByCategory =
         needToken: false,
       });
 
-      console.log("het Dear", response, category_id)
-
       if (response?.status === true) {
         dispatch({
           type: GeneralTypes?.GET_PRODUCTS_BY_CATEGORY,
@@ -128,7 +124,7 @@ export const getProductsByCategory =
         });
       }
     } catch (error) {
-      console.log(error);
+
     }
   };
 
@@ -164,7 +160,7 @@ export const getSingleProduct =
         });
       }
     } catch (error) {
-      console.log(error);
+
     }
   };
 
@@ -178,7 +174,6 @@ export const saveTestimony = (data) => async (dispatch) => {
       body: { ...data },
     });
 
-    console.log(response);
 
     if (response?.status === true) {
       dispatch({
@@ -187,7 +182,6 @@ export const saveTestimony = (data) => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -206,7 +200,6 @@ export const getTestimony = () => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -231,7 +224,7 @@ export const getSearchProduct =
         });
       }
     } catch (error) {
-      console.log(error);
+
     }
   };
 
