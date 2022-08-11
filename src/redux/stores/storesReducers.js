@@ -61,7 +61,7 @@ const reducer = (state = initialState, action) => {
         ...state,
         singleProduct: action?.payload?.product,
       };
-    case StoreTypes.GET_ALL_CATEGORIES:
+    case StoreTypes.GET_ALL_STORE_CATEGORIES:
       return {
         ...state,
         categories: action.payload,
