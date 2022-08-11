@@ -159,6 +159,8 @@ function ShoppingHistory() {
                                 style={{
                                   borderRight: '1px solid grey',
                                   paddingRight: '10px',
+                                  fontWeight: 'bold',
+                                  color: 'black'
                                 }}
                               >
                                 Total Purchase
@@ -166,6 +168,8 @@ function ShoppingHistory() {
                               <td
                                 style={{
                                   paddingLeft: '10px',
+                                  fontWeight: 'bold',
+                                  color: 'black'
                                 }}
                               >
                                 {item.currency + item.total_cost}
@@ -222,7 +226,14 @@ function ShoppingHistory() {
                                   paddingLeft: '10px',
                                 }}
                               >
-                                {item?.order_status}
+                                {item?.order_status === "Cancelled" ? (
+                                  <RedTextTypography>Cancelled</RedTextTypography>) : 
+                                  item?.order_status === "Delivered" ? (
+                                  <GreenTextTypography>Delivered</GreenTextTypography>
+                                  ) : item?.order_status === "New" ? (
+                                    <BlueTextTypography>New</BlueTextTypography>
+                                  ) : (<BlackTextTypography>{item?.order_status}</BlackTextTypography>)}
+                                {/* {item?.order_status} */}
                               </td>
                             </tr>
                           </tbody>
