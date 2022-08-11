@@ -98,6 +98,8 @@ import {
             justifyContent: 'center',
             width: '100%',
             height: 'auto',
+            maxHeight: '300px',
+            overflowY: 'auto',
             overflowX: 'hidden',
             marginTop: '0 !important'
           }}
@@ -176,8 +178,6 @@ import {
                 dispatch(getStoreProductsByCategory(countryId.id, item.id, storeId));
                 dispatch(setSelectedCategory(item.item_value));
                 dispatch(setSearched(false));
-                // setIsLoading(false);
-                console.log(item.id)
               }}
             >
               <ListItemText

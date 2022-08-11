@@ -1,5 +1,5 @@
 import * as StoreTypes from './storeTypes';
-import { PAGE_SCENERIOS } from '../../../constants/constants'
+import { PAGE_SCENERIOS } from '../../../constants/constants';
 const initialState = {
   isLoading: false,
   countries: [],
@@ -22,6 +22,7 @@ const initialState = {
   currentCategory: null,
   toggleModalState: false,
   stores: [],
+  store: null,
   storeProducts: [],
   storeProductCategory: [],
   suggestions: [{ label: 'Current location', coords: null }],
@@ -121,21 +122,25 @@ const reducer = (state = initialState, action) => {
         currentPaginationType: action.payload,
       };
 
-    case StoreTypes.TOGGLE_MODAL: 
+    case StoreTypes.TOGGLE_MODAL:
       return {
         ...state,
         toggleModalState: !state.toggleModalState,
       };
-    
-    case StoreTypes.GET_STORES: 
-      // console.log(action.payload)
+
+    case StoreTypes.GET_STORES:
       return {
         ...state,
         stores: [...action.payload],
       };
-    
-    case StoreTypes.STORE_SUGGESTIONS: 
-      // console.log(action.payload)
+
+    case StoreTypes.GET_STORE_BY_ID:
+      return {
+        ...state,
+        store: action.payload,
+      };
+
+    case StoreTypes.STORE_SUGGESTIONS:
       return {
         ...state,
         suggestions: [
@@ -144,7 +149,7 @@ const reducer = (state = initialState, action) => {
         ],
       };
 
-    case StoreTypes.GET_STORE_PRODUCTS_BY_ID :
+    case StoreTypes.GET_STORE_PRODUCTS_BY_ID:
       return {
         ...state,
         storeProducts: action?.payload?.products,
@@ -168,12 +173,11 @@ const reducer = (state = initialState, action) => {
 
 export default reducer;
 
-
-// import { 
-//   TOGGLE_MODAL, 
-//   GET_STORES, 
-//   STORE_SUGGESTIONS, 
-//   GET_STORE_PRODUCTS_BY_ID, 
+// import {
+//   TOGGLE_MODAL,
+//   GET_STORES,
+//   STORE_SUGGESTIONS,
+//   GET_STORE_PRODUCTS_BY_ID,
 //   GET_STORE_PRODUCTS_BY_CATEGORY,
 //   SEARCHED,
 //   SET_INITIAL_METADATA,
@@ -198,21 +202,21 @@ export default reducer;
 
 // const reducer = (state = initialState, action) => {
 //   switch (action.type) {
-//     case TOGGLE_MODAL: 
+//     case TOGGLE_MODAL:
 //       return {
 //         ...state,
 //         toggleModalState: !state.toggleModalState,
 //       };
-    
-//     case GET_STORES: 
-//       // console.log(action.payload)
+
+//     case GET_STORES:
+//
 //       return {
 //         ...state,
 //         stores: [...action.payload],
 //       };
-    
-//     case STORE_SUGGESTIONS: 
-//       // console.log(action.payload)
+
+//     case STORE_SUGGESTIONS:
+//
 //       return {
 //         ...state,
 //         suggestions: [
@@ -252,16 +256,16 @@ export default reducer;
 //         ...state,
 //         meta_data: state.initial_meta_data,
 //       };
-    
-//     case GET_STORE_PRODUCTS_BY_ID: 
+
+//     case GET_STORE_PRODUCTS_BY_ID:
 //       return {
 //         ...state,
 //         storeProducts: action?.payload?.storeProducts,
 //         meta_data: action?.payload?.data,
 //         initial_meta_data: action?.payload?.data
 //       };
-    
-//     case GET_STORE_PRODUCTS_BY_CATEGORY: 
+
+//     case GET_STORE_PRODUCTS_BY_CATEGORY:
 //       return {
 //         ...state,
 //         storeProductCategory: action?.payload?.storeProductCategory,

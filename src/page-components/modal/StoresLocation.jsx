@@ -55,9 +55,6 @@ export default function StoresLocation(props) {
     userResponse: null,
   });
   const dispatch = useDispatch();
-//   useEffect(() => {
-//     console.log(stores)
-//   })
 
   //SHOW TOAST ERROR
   useEffect(() => {
@@ -68,7 +65,6 @@ export default function StoresLocation(props) {
 
   // HANDLE USER LOCATION RESPONSE
   const handleLocationResponse = (location) => {
-    // console.log(location)
     if (!location) {
       setAccessInfo({
         ...{
@@ -130,7 +126,6 @@ export default function StoresLocation(props) {
             });
             setPending(false);
           } else {
-            console.log('dddd')
             setAccessInfo({
               ...{
                 browserAccess: null,
@@ -182,11 +177,9 @@ export default function StoresLocation(props) {
       setTimeout(() => {resolve()}, 1000)
     })
     if(!suggestions.length || !selectedRef.current) return
-    console.log(suggestions, selectedRef.current.value)
     const result = suggestions.find((suggestion) => suggestion.label === selectedRef.current.value)
     if(!result) return
     const { coords } = result
-    console.log(coords)
     if (!coords) getUserLocation();
     else
       setCoords({
@@ -197,7 +190,6 @@ export default function StoresLocation(props) {
 
   // GET SUGGESTIONS
   const setSuggestions = (value) => {
-    console.log('ddddd')
     dispatch(getSuggestions(value));
   }
 

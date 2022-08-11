@@ -76,11 +76,11 @@
   color: #000000;
 }
 .profile__card__address__para {
-  font-size: 20px;
-  line-height: 27px;
+  font-size: 15px;
+  line-height: 5px;
   letter-spacing: 0.04em;
   color: #000000;
-  margin-bottom: 8px;
+  margin-bottom: 30px;
 }
 
 .profile__card__address__para__value {
@@ -105,7 +105,7 @@
 }
 
 .profile__settings__input_wrapper {
-  width: 350px;
+  width: 500px;
   height: 55px;
   border: 1px solid rgba(0, 0, 0, 0.3);
   border-radius: 15px;
@@ -146,6 +146,29 @@
   letter-spacing: 0.04em;
   margin-top: 18px;
   color: #ffffff;
+}
+
+.profile__shipping_btn__outline{
+  width: 172px;
+  height: 47px;
+  background: #ffffff;
+  border-radius: 50px;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0.04em;
+  margin-top: 18px;
+  color: #0a503d;
+  border: 2px solid #0a503d;
+}
+
+.profile__shipping_btn__outline:hover{
+  background: unset;
+}
+
+.profile__shipping_btn:hover{
+  background: #0a503d;
 }
 
 .profile__settings__btn {

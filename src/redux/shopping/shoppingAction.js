@@ -16,7 +16,6 @@ export const getShoppingHistory = () => async (dispatch) => {
       needToken: true,
     });
 
-    console.log(result);
 
     if (result?.status == true) {
       dispatch({
@@ -25,7 +24,6 @@ export const getShoppingHistory = () => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };
 
@@ -38,7 +36,6 @@ export const updateAddress = (address_id) => async (dispatch) => {
       needToken: true,
     });
 
-    console.log(result);
 
     if (result?.status == true) {
       dispatch({
@@ -49,6 +46,5 @@ export const updateAddress = (address_id) => async (dispatch) => {
       });
     }
   } catch (error) {
-    console.log(error);
   }
 };

@@ -43,7 +43,6 @@ const ResetPassword = ({ isLinkVerified, err_message }) => {
       };
 
       dispatch(resetPassword(userData)).then((args) => {
-        console.log(args);
         toast.success('Your password has been reset successfully.');
         router.push('/password-reset-success');
       });
@@ -186,13 +185,11 @@ const ResetPassword = ({ isLinkVerified, err_message }) => {
 export async function getServerSideProps(context) {
   const email = context.query.email;
   const token = context.query.token;
-  console.log(email, token)
   if (!email || !token) return {
     props: { isLinkVerified: false, err_message: 'Invalid token' },
   }
   try {
     const result = await verifyPasswordReset(email, token)()
-    console.log(result)
     if (result.status === true) {
       return {
         props: { isLinkVerified: true }
@@ -203,7 +200,6 @@ export async function getServerSideProps(context) {
       };
     }
   } catch (err) {
-    console.log(err)
     return {
       props: { isLinkVerified: false, err_message: 'Server Error! Reload page to continue.' },
     };

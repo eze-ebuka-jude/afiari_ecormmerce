@@ -29,17 +29,6 @@ import {
 } from '@mui/material';
 import MapIcon from '../../../public/Marker.svg'
 
-
-// const BootstrapDialog = styled(Dialog)(({ theme }) => ({
-//   '& .MuiDialogContent-root': {
-//     padding: theme.spacing(2),
-//     width: '400px'
-//   },
-//   '& .MuiDialogActions-root': {
-//     padding: theme.spacing(1),
-//   },
-// }));
-
 export default function StoresAroundYou(props) {
   const [location, setLocation] = useState({
     lon: null,
@@ -73,31 +62,6 @@ export default function StoresAroundYou(props) {
     userResponse: null
   });
 
-  // useEffect(() => {
-  //   console.log(stores)
-  // })
-
-  //HANDLING SEARCH STORE
-  // useEffect(() => {
-  //   const listener = event => {
-  //     if (event.code === "Enter" || event.code === "NumpadEnter") {
-  //       console.log("Enter key was pressed. Run your function.");
-  //       event.preventDefault();
-  //       // callMyFunction();
-  //       search(event)
-  //     }
-  //   };
-  //   document.addEventListener("keydown", listener);
-  //   return () => {
-  //     document.removeEventListener("keydown", listener);
-  //   };
-  // }, [query]);
-
-  // useEffect(() => {
-  //   dispatch(getAllStoreProducts())
-  //   console.log('Because am happy')
-  // })
-
   useEffect(() => {
     if (stores.length === 0 && hasSearch) {
       setStoreState(true)
@@ -105,11 +69,8 @@ export default function StoresAroundYou(props) {
     }
   }, [stores, hasSearch])
 
-   //
-  const search = (event) => { 
-    // event.preventDefault()
-    console.log(typeof event.keyCode)
-    console.log(location.coords)
+
+  const search = (event) => {
     if (event.keyCode === 13 && location.lon && location.lat) {
       setIsLoading(true);
       setHasSearch(false)
@@ -127,41 +88,11 @@ export default function StoresAroundYou(props) {
       })
       
     }
-    
-    // if(query === "") return 
-    // setIsLoading(true)
-    // dispatch(getStores({
-    //   longitude: location.lon, 
-    //   latitude: location.lat,
-    //   query,
-    //   useQuery: true
-    // }))
-    // .then(() => {
-    //   setIsLoading(false);
-    //   setQuery('');
-    // })
-    // if (query === event.target.value) {
-    //   setIsLoading(true)
-    //   dispatch(getAllStoreProducts())
-    //   setStoreState(current => !current)
-    // }
   }
-
-  // const onSubmit = () => {
-  //   console.log('Tesstig kdk')
-  //   stores?.filter(post => {
-  //     if (query === '') {
-  //       return post;
-  //     } else if (post.name.toLowerCase().includes(query.toLowerCase())) {
-  //       return post;
-  //     }
-  //   })
-  // }
 
   const searchAgain = () => {
     setStoreState(current => !current)
   }
-
 
   //SHOW TOAST ERROR
   useEffect(() => {
@@ -171,7 +102,6 @@ export default function StoresAroundYou(props) {
 
   // HANDLE USER LOCATION RESPONSE
   const handleLocationResponse = (location) => {
-    // console.log(location)
     if (!location) {
       setAccessInfo({
         ...{
@@ -194,9 +124,9 @@ export default function StoresAroundYou(props) {
         latitude: location.coords.latitude,
         query,
         useQuery: false
-      })).then(
+      })).then(() => {
         setIsLoading(false)
-      )
+      })
     }
     setPending(false);
   };
@@ -221,7 +151,7 @@ export default function StoresAroundYou(props) {
 
   // GET INITIAL USER LOCATION
   useEffect(() => {
-
+    if(storeState === true) return
     if(!toggleModalState) return
     if (navigator.geolocation) {
       navigator.permissions.query({
@@ -259,7 +189,7 @@ export default function StoresAroundYou(props) {
       });
       setPending(false);
     }
-  }, [toggleModalState]);
+  }, [toggleModalState, storeState]);
 
  
 
@@ -284,6 +214,7 @@ export default function StoresAroundYou(props) {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
+      
       }}
     >
       {!storeState ? (
@@ -337,7 +268,7 @@ export default function StoresAroundYou(props) {
             </Box>
           ) : (
             <>
-              <DialogContent>
+              <DialogContent sx={{ maxHeight: '550px'}}>
                 <Box
                   sx={{
                     display: 'flex',
@@ -438,18 +369,19 @@ export default function StoresAroundYou(props) {
                           background: 'lightgrey',
                           width: { md: '100px', xs: '50px' },
                           height: { md: '100px', xs: '50px' },
+                          objectFit: 'contain',
                           boxShadow:
                             '0px 4.16667px 8.33333px rgba(0, 0, 0, 0.08)',
                           borderRadius: '50%',
                           // border: '1px solid black',
                           marginLeft: '10px',
+                          overflow: 'hidden'
                         }}
                       >
                         {!store?.store_image_url ? (
                           <></>
                         ) : (
-                          <img src={store?.store_image_url} style={{ borderRadius: '50%', width: { md: '100px', xs: '50px' },
-                          height: { md: '100px', xs: '50px' }}} />
+                          <img src={store?.store_image_url} style={{ height: '100%', width: '100%'}}  />
                         )}
                         {/* <Image
                       src={store?.store_image_url} 
@@ -477,11 +409,6 @@ export default function StoresAroundYou(props) {
                           }}
                         >
                           {store?.address}
-                        </Typography>
-                        <Typography
-                          sx={{ wordBreak: 'break-word', fontSize: '10px' }}
-                        >
-                          {store?.contact_phone}
                         </Typography>
                       </Box>
                     </Box>

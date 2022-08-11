@@ -20,8 +20,6 @@ const addCart = async (id) => {
       },
     }
   );
-
-  console.log(userToken);
 };
 
 const cartService = {

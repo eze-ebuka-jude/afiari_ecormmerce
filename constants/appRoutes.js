@@ -15,7 +15,8 @@ export const appRoutes = {
   PAYSTACK: '/paystack',
   FORGET_PASSWORD: '/forget-password',
   MAIL_CONFIRMATION: '/mail-confirmation',
-  PASSWORD_RESET_SUCCESS: '/password-reset-success'
+  PASSWORD_RESET_SUCCESS: '/password-reset-success',
+  STORE: '/store/[id]',
 };
 
 export const unRestrictedAPIRoutes = [

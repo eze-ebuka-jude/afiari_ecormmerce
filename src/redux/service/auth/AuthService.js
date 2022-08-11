@@ -20,7 +20,6 @@
 //     userData
 //   );
 
-//   console.log(response.data);
 
 //   if (response.data.result) {
 //     localStorage.setItem('user', JSON.stringify(response.data.result));
@@ -34,7 +33,6 @@
 
 //   const rtoken = user.map((e) => e.refresh_token);
 
-//   console.log(rtoken);
 
 //   const response = await axios.post(BASE_URL + API_ROUTES.refreshToken.route, {
 //     refreshToken: JSON.stringify(rtoken),
@@ -45,7 +43,6 @@
 //     JSON.stringify(response.data.result)
 //   );
 
-//   console.log(newUser);
 
 //   return response.data.result;
 // };

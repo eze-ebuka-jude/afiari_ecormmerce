@@ -91,7 +91,7 @@ function ProfileSettings() {
         justifyContent: 'center',
         width: '100%',
         padding: { xs: '34px 0px', md: '25px 35px ' },
-        marginLeft: { xs: '12px', sm: '35px', md: '0 ' },
+        marginLeft: { xs: '12px', sm: '35px', md: '50px ' },
         // border: '1px solid red',
       }}
       className={styles.profile__settings__wrapper}
@@ -122,6 +122,7 @@ function ProfileSettings() {
           sx={{
             display: 'flex',
             alignItems: 'center',
+            width: '100%'
             // justifyContent: 'center',
           }}
         >
@@ -195,6 +196,7 @@ function ProfileSettings() {
           }}
         >
           <InputSmall
+            sx={{ width: '100%'}}
             type="text"
             label="full name"
             placeholder={first_name + ' ' + last_name}
@@ -263,7 +265,7 @@ function ProfileSettings() {
               display: 'grid',
               gridTemplateColumns: 'repeat(1, 1fr 2fr)',
               marginBottom: '1rem',
-              width: { xs: '239.93px', md: '350px' },
+              width: { xs: '239.93px', md: '500px' },
               gap: 2,
             }}
           >
@@ -374,7 +376,7 @@ function ProfileSettings() {
               value={phone_number}
             />
           </Box> */}
-          <Box className={styles.profile__settings__input_wrapper}>
+          <Box className={styles.profile__settings__input_wrapper} sx={{ width: '300px'}}>
             <label
               htmlFor="country"
               style={{
@@ -403,7 +405,7 @@ function ProfileSettings() {
               display: 'grid',
               gridTemplateColumns: 'repeat(1, 1fr 1fr 1fr)',
               marginBottom: '1rem',
-              width: { xs: '230px', md: '350px' },
+              width: { xs: '430px', md: '750px' },
               gap: 2,
             }}
           >

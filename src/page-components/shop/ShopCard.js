@@ -35,13 +35,10 @@ const ShopCard = ({ isLoading, setIsLoading, query }) => {
     currentPaginationType,
     currentCategory
   } = useSelector((state) => state?.general);
-  console.log('searched');
 
   const { country, isLogged_in } = useSelector((state) => state?.auth);
 
   const [loading, setLoading] = useState(false);
-
-  console.log(isLoading);
 
   const { page_size, number_of_pages, page_index, total_count } = metaData;
 
@@ -192,8 +189,6 @@ const ShopCard = ({ isLoading, setIsLoading, query }) => {
   //   } else {
   //     dispatch(addCart(data2));
   //   }
-
-  //   // console.log(data.product);
   //   // if (isLogged_in) {
 
   //   //   //   dispatch(addCart(country, id));
@@ -648,9 +643,6 @@ const ShopCard = ({ isLoading, setIsLoading, query }) => {
             padding: '5px',
           }}
         >
-          {/* {console.log(
-            `Products ${startIndex} to ${endIndex} of ${total_count}`
-          )} */}
           {`Products ${startIndex} to ${endIndex} of ${total_count}`}
           {/* Products 1 to 7 of {total_count} */}
         </Typography>

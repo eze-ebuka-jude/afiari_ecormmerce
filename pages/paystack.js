@@ -70,7 +70,6 @@ const Jquery = () => {
   //               ref: transaction_ref,
 
   //               callback: function (response) {
-  //                 console.log('paystack response => ', response);
   //                 //VERIFY PAYMENT
   //                 let VerifyUrlPath = API_ROUTES.verifyPayment.route;
   //                 $.ajax({
@@ -92,7 +91,6 @@ const Jquery = () => {
   //                     });
   //                   },
   //                   error: function (resp) {
-  //                     console.log('Error', resp);
   //                   },
   //                 });
   //               },
@@ -108,11 +106,9 @@ const Jquery = () => {
   //                   headers: Auth_Header,
   //                   success: function (resp) {
   //                     //$('#result').html(resp)
-  //                     console.log('User cancelled transaction', resp);
   //                     CancelCallback(resp);
   //                   },
   //                   error: function (resp) {
-  //                     console.log('Error occured on close ', resp);
   //                   },
   //                 });
   //               },
@@ -177,7 +173,6 @@ const Jquery = () => {
   //           PlaceOrderCallback(resp);
   //         },
   //         error: function (resp) {
-  //           console.log('Error occured on close ', resp);
   //         },
   //       });
   //     };
@@ -277,7 +272,6 @@ const Jquery = () => {
         ref: transaction_ref,
 
         callback: function (response) {
-          console.log('paystack response => ', response);
           //VERIFY PAYMENT
           let VerifyUrlPath = API_ROUTES.verifyPayment.route;
           $.ajax({
@@ -301,7 +295,6 @@ const Jquery = () => {
               toast.success('Snap!', resp);
             },
             error: function (resp) {
-              console.log('Error', resp);
             },
           });
         },
@@ -317,11 +310,9 @@ const Jquery = () => {
             headers: Auth_Header,
             success: function (resp) {
               //$('#result').html(resp)
-              console.log('User cancelled transaction', resp);
               CancelCallback(resp);
             },
             error: function (resp) {
-              console.log('Error occured on close ', resp);
             },
           });
         },
@@ -388,7 +379,6 @@ const Jquery = () => {
         PlaceOrderCallback(resp);
       },
       error: function (resp) {
-        console.log('Error occured on close ', resp);
       },
     });
   };
@@ -434,7 +424,7 @@ const Jquery = () => {
         height: '100vh',
       }}
     >
-      <Script src="https://js.paystack.co/v1/inline.js"></Script>
+      <form><Script src="https://js.paystack.co/v1/inline.js"></Script></form>
       <img src="/Afiari logo.png" alt="logo" width={250} height={50} />
     </Box>
   );

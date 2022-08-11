@@ -106,7 +106,7 @@ const API_ROUTES = {
     method: 'PUT',
   },
   checkout: {
-    route: 'Shopping/my/checkout',
+    route: 'Shopping/my/checkout?service_country=',
     method: 'POST',
   },
   shopping_history: {
@@ -160,6 +160,14 @@ const API_ROUTES = {
   },
   getStores: {
     route: 'Store/get/stores-in-location',
+    method: 'GET'
+  },
+  // getStores: {
+  //   route: 'Store',
+  //   method: 'GET'
+  // },
+  getStoreById: {
+    route: 'Store',
     method: 'GET'
   },
   getStoreProductsById: {

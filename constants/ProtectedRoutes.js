@@ -20,9 +20,11 @@ const ProtectedRoutes = ({ router, children }) => {
     appRoutes.PAYSTACK,
     appRoutes.FORGET_PASSWORD,
     appRoutes.MAIL_CONFIRMATION,
-    appRoutes.PASSWORD_RESET_SUCCESS
+    appRoutes.PASSWORD_RESET_SUCCESS,
+    appRoutes.STORE,
   ];
 
+  console.log(router.pathname)
   const pathIsProtected = unProtectedRoutes.indexOf(router.pathname) === -1;
   useEffect(() => {
      if (!localStorage.getItem(authToken) && pathIsProtected ) {
