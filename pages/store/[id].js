@@ -13,7 +13,7 @@ import Footer from '../../src/page-components/Footer';
 import ShopStoreCard from '../../src/page-components/shop/ShopStoreCard';
 import StoreSideBoxComponent from '../../src/page-components/shop/StoreSideBoxComponent';
 // import styles from '../../../styles/Shop.module.css';
-import styles from '../../styles/Shop.module.css';
+import styles from '../../styles/Store.module.css';
 import storeImg from '../../public/storeImg.svg';
 import Image from 'next/image';
 import CartComponent from '../../src/page-components/shop/CartComponent';
