@@ -6,7 +6,7 @@ import Tooltip from "@material-ui/core/Tooltip";
 import Footer from '../src/page-components/Footer';
 import ReactTooltip from 'react-tooltip';
 import Header from '../src/page-components/Header';
-import Navbar from '../src/shared-components/navbar/Navbar';
+import Navbar from '../src/shared-components/navbar/SearchNavbar';
 import ServicesNavbar from '../src/shared-components/navbar/ServicesNavbar';
 import Testimony from '../src/page-components/Testimony';
 import afiari__bus from '../public/afiari__bus.svg';

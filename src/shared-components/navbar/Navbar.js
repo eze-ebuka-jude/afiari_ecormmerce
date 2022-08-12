@@ -543,17 +543,16 @@ const Navbar = () => {
                   <Link href="/FoodMarket"> Food Market </Link>
                 </li>
 
-                <Tooltip title="Hello Stores" placement="bottom-start">
-                  <li className={styles.nav__links}>
-                    <span
-                      onClick={() => {
-                        dispatch(toggleModal());
-                      }}
-                    >
-                      Stores around you{' '}
-                    </span>
-                  </li>
-                </Tooltip>
+                <li className={styles.nav__links}>
+                  <span
+                    onClick={() => {
+                      // router.push(`/store/${store?.id}`)
+                      dispatch(toggleModal());
+                    }}
+                  >
+                    Stores around you{' '}
+                  </span>
+                </li>
               </ul>
 
               <Box

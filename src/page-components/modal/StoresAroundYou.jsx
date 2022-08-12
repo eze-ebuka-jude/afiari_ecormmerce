@@ -119,13 +119,14 @@ export default function StoresAroundYou(props) {
         },
       });
       setIsLoading(true);
+      console.log('before')
       dispatch(getStores({
         longitude: location.coords.longitude,
         latitude: location.coords.latitude,
         query,
         useQuery: false
       })).then(() => {
-        setIsLoading(false)
+        setIsLoading(false);
       })
     }
     setPending(false);
@@ -151,33 +152,39 @@ export default function StoresAroundYou(props) {
 
   // GET INITIAL USER LOCATION
   useEffect(() => {
-    if(storeState === true) return
-    if(!toggleModalState) return
+    if (!toggleModalState || storeState) return;
     if (navigator.geolocation) {
-      navigator.permissions.query({
-        name: 'geolocation'
-      })
-      .then(function(result) {
-        if (result.state == 'denied') {
-          setAccessInfo({
-            ...{
-              browserAccess: true,
-              statusMessage: 'Enable geolocation to use this feature.',
-              userResponse: false,
-              retryable: false,
-            }
-          })
-          setPending(false)
-        } else {
-          setAccessInfo({...{
-            browserAccess: null,
-            statusMessage: 'Please, click the allow button at the top to continue',
-            userResponse: null
-          }})
-          setPending(true)
-          navigator.geolocation.getCurrentPosition(handleLocationResponse, handleLocationDecline);
-        }    
-      });
+      navigator.permissions
+        .query({
+          name: 'geolocation',
+        })
+        .then(function (result) {
+          if (result.state == 'denied') {
+            setAccessInfo({
+              ...{
+                browserAccess: true,
+                statusMessage: 'Enable geolocation to use this feature.',
+                userResponse: false,
+                retryable: false,
+              },
+            });
+            setPending(false);
+          } else {
+            setAccessInfo({
+              ...{
+                browserAccess: null,
+                statusMessage:
+                  'Please, click the allow button at the top to continue',
+                userResponse: null,
+              },
+            });
+            setPending(true);
+            navigator.geolocation.getCurrentPosition(
+              handleLocationResponse,
+              handleLocationDecline
+            );
+          }
+        });
     } else {
       setAccessInfo({
         ...{
@@ -192,7 +199,6 @@ export default function StoresAroundYou(props) {
   }, [toggleModalState, storeState]);
 
  
-
   // useEffect(() => {
   //   if(query !== "") return 
   //   dispatch(getStores({

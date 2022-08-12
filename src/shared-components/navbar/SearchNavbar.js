@@ -68,7 +68,7 @@ const SearchNavbar = ({ setIsLoading }) => {
     {
       id: 3,
       value: 'Stores around you',
-      route: '/',
+      route: '/store',
     },
   ];
 
@@ -113,6 +113,11 @@ const SearchNavbar = ({ setIsLoading }) => {
      const pageNumber = 1;
     setIsLoading(true);
     dispatch(getSearchProduct(query, country, pageNumber))
+  }
+
+  const handleStorePage = () => {
+    console.log('MODAL')
+    dispatch(toggleModal())
   }
 
   useEffect(() => {
@@ -645,7 +650,7 @@ const SearchNavbar = ({ setIsLoading }) => {
                   }}
                 />
               </IconButton>
-              <ul className={styles.nav__link}>
+              {/* <ul className={styles.nav__link}>
                 <li className={styles.nav__links} onClick={handleClose}>
                   <Link href="/"> Home </Link>
                 </li>
@@ -655,9 +660,63 @@ const SearchNavbar = ({ setIsLoading }) => {
                 </li>
 
                 <li className={styles.nav__links} onClick={handleClose}>
-                  <Link href="/shops-around-you">Stores around you </Link>
+                  <Link href={handleStorePage}><a>Stores around you</a></Link>
                 </li>
-              </ul>
+              </ul> */}
+              <Box
+                component="ul"
+                className={styles.nav__mobileLink}
+              >
+                {navList?.map((list) => {
+                  if (list.value === 'Stores around you')
+                    return (
+                      <>
+                        <LightTooltip
+                          key={list.id}
+                          title="Allow Afiari Help you locate and shop from Stores close to your location"
+                          placement="bottom-start"
+                        >
+                          <li
+                            key={list.id}
+                            className={styles.nav__list}
+                            style={{
+                              fontWeight:
+                                list?.value === activePage ? '600' : '400',
+
+                              color:
+                                list?.value === activePage ? '#000000' : '3a3a3a',
+                            }}
+                            onClick={() => {
+                              dispatch(toggleModal());
+                              // setActivePage(list?.value);
+                              // setActive(true);
+                            }}
+                          >
+                            {list?.value}
+                          </li>
+                        </LightTooltip>
+                      </>
+                    );
+                  return (
+                    <Link href={list.route} key={list.id} passHref>
+                      <li
+                        className={styles.nav__list}
+                        style={{
+                          fontWeight: list?.value === activePage ? '600' : '400',
+
+                          color: list?.value === activePage ? '#000000' : '3a3a3a',
+                        }}
+                        onClick={() => {
+                          setActivePage(list?.value);
+                          setActive(true);
+                        }}
+                      >
+                        {list?.value}
+                      </li>
+                    </Link>
+                  );
+                })}
+              </Box>
 
               <Box
                 sx={{

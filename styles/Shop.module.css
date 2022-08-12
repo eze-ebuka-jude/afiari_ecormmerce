@@ -134,11 +134,13 @@
   .typing_text {
     display: flex;
   }
+
+  .cart_product_details { line-height: 15px } 
+
   .checkout_select_options {
     width: 251px;
     height: 50px;
     border: 0.46063px solid rgba(0, 0, 0, 0.3);
-
     padding: 1rem;
   }
 
@@ -183,7 +185,7 @@
 
   .cart_product_details {
     font-size: 14px;
-    line-height: 22px;
+    line-height: 15px;
     margin-bottom: 2px;
   }
 
@@ -243,4 +245,11 @@
   .cart__warraper {
     padding: 1rem;
   }
+
+  .cart_product_details {
+    font-size: 14px;
+    line-height: 12px;
+    margin-bottom: 2px;
+  }
+
 }

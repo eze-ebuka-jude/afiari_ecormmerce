@@ -33,6 +33,7 @@ import {
   setSearched,
   getStoreById,
   setInitialMetaData,
+  getAllStoreCategories,
 } from '../../src/redux/stores/storesActions';
 import Spinner from '../../components/Spinner';
 import { handleDelete, setIsLoading } from '../../src/redux/cart/cartAction';
@@ -203,12 +204,36 @@ function Shop() {
     setVal('');
   };
 
+  useEffect(() => {
+    const listener = event => {
+      if (event.code === "Enter" || event.code === "NumpadEnter") {
+        event.preventDefault();
+        // callMyFunction();
+        onSearch(event)
+      }
+    };
+    document.addEventListener("keydown", listener);
+    return () => {
+      document.removeEventListener("keydown", listener);
+    };
+  }, [val]);
+
+  const onSearch = () => {
+    if (val.trim() === '') return;
+    const pageNumber = 1;
+    setIsLoading(true);
+    const storeId = router.query.id
+    dispatch(getSearchProduct(storeId, query, country, pageNumber));
+  }
+
+
   // SEARCH
   const search = () => {
     if (val.trim() === '') return;
     const pageNumber = 1;
     setIsLoading(true);
-    dispatch(getSearchProduct(query, country, pageNumber));
+    const storeId = router.query.id
+    dispatch(getSearchProduct(storeId, query, country, pageNumber));
   };
 
   useEffect(() => {
@@ -217,11 +242,11 @@ function Shop() {
       const storeId = router.query.id;
       // const categoryId = router.query.id;
       dispatch(getAllStoreProducts(storeId, pageNumber));
-      dispatch(getStoreProductsByCategory(storeId));
+      // dispatch(getStoreProductsByCategory(storeId));
       // dispatch(getSearchProduct('', country, page_index));
-      // dispatch(getProductCategory(item));
+      dispatch(getAllStoreCategories());
     }
-  }, [router]);
+  }, [router, dispatch]);
 
   useEffect(() => {
     if (val.trim() !== '') {
@@ -230,8 +255,10 @@ function Shop() {
       setSearchFieldLoaded(false);
       dispatch(setSearched(false));
       const pageNumber = 1;
-      const storeId = router.query.id;
-      dispatch(getAllStoreProducts(storeId, pageNumber));
+      if (router.asPath !== router.route) {
+        const storeId = router.query.id;
+        dispatch(getAllStoreProducts(storeId, pageNumber));
+      }
     }
   }, [val]);
 
@@ -275,7 +302,7 @@ function Shop() {
             justifyContent: { xs: 'center', md: 'flex-end' },
             paddingRight: { xs: '20px', md: '40px' },
             width: '100%',
-            height: { xs: '329px', md: '402px' },
+            height: { xs: '309px', md: '402px' },
             backgroundImage: { xs: 'url("/storeImg.svg")', md: 'none' },
             background: { md: '#E8FFF9' },
             backgroundRepeat: 'no-repeat',
@@ -386,7 +413,7 @@ function Shop() {
               </Box>
               <Box
                 sx={{
-                  margin: '40px 0 10px 10px',
+                  margin: '62px 0 10px 10px',
                 }}
               >
                 <Typography
@@ -415,7 +442,7 @@ function Shop() {
                   variant="p"
                   sx={{
                     fontWeight: '400',
-                    fontSize: { xs: '16px', md: '24px' },
+                    fontSize: { xs: '13px', md: '20px' },
                     lineHeight: { xs: '33px' },
                     textAlign: { xs: 'center', md: 'justify' },
                     color: { xs: ' #FFFFFF', md: '#3a3a3a' },

@@ -58,8 +58,6 @@ function AuthProvider({ children }) {
 
     dispatch(getAllCountries());
 
-    dispatch(getAllCategories());
-
     dispatch(getDialCode());
 
     dispatch(getCart());
