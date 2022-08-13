@@ -666,6 +666,7 @@ const SearchNavbar = ({ setIsLoading }) => {
               <Box
                 component="ul"
                 className={styles.nav__mobileLink}
+                onClick={handleClose}
               >
                 {navList?.map((list) => {
                   if (list.value === 'Stores around you')

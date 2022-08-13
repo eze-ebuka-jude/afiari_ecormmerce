@@ -10,7 +10,7 @@ const initialState = {
   meta_data: {},
   initial_meta_data: {},
   cart_message: '',
-  selectedCategory: '',
+  selectedStoreCategory: '',
   testimonies: [],
   saved_testimony_message: '',
   comment: '',
@@ -66,10 +66,10 @@ const reducer = (state = initialState, action) => {
         ...state,
         categories: action.payload,
       };
-    case StoreTypes.GET_SELECTED_CATEGORY:
+    case StoreTypes.GET_SELECTED_STORE_CATEGORY:
       return {
         ...state,
-        selectedCategory: action.payload,
+        selectedStoreCategory: action.payload,
       };
     case StoreTypes.SEARCH_PRODUCT:
       return {

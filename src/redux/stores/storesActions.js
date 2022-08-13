@@ -16,7 +16,7 @@ export const setIsLoading = (value) => ({
 });
 
 export const setSelectedCategory = (value) => ({
-  type: StoreTypes.GET_SELECTED_CATEGORY,
+  type: StoreTypes.GET_SELECTED_STORE_CATEGORY,
   payload: value,
 });
 

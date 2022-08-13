@@ -57,9 +57,9 @@ export default function StoresAroundYou(props) {
     (state) => state.stores
   )
   const [accessInfo, setAccessInfo] = useState({
-    browserAccess: null,
-    statusMessage: 'Please, click the allow button at the top to continue',
-    userResponse: null
+    browserAccess: true,
+    statusMessage: null,
+    userResponse: true
   });
 
   useEffect(() => {
@@ -169,6 +169,12 @@ export default function StoresAroundYou(props) {
               },
             });
             setPending(false);
+          } else if(result.state == 'granted') {
+            setPending(false)
+            navigator.geolocation.getCurrentPosition(
+              handleLocationResponse,
+              handleLocationDecline
+            );
           } else {
             setAccessInfo({
               ...{

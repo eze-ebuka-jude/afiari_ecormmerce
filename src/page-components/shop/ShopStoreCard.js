@@ -28,7 +28,7 @@ const ShopStoreCard = ({ isLoading, setIsLoading, query }) => {
   const {
     storeProducts,
     storeProductCategory,
-    selectedCategory,
+    selectedStoreCategory,
     meta_data: metaData,
     searched,
     hasSearched,
@@ -57,7 +57,9 @@ const ShopStoreCard = ({ isLoading, setIsLoading, query }) => {
 
   let displayedProduct = storeProducts;
 
-  if (selectedCategory !== '') {
+  console.log("Select", selectedStoreCategory)
+
+  if (selectedStoreCategory !== '') {
     displayedProduct = storeProductCategory;
   }
 
