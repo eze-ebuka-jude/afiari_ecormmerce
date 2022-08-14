@@ -8,6 +8,7 @@ import { useRouter } from 'next/router';
 import {
   getProductsByCategory,
   setSelectedCategory,
+  getAllCategories
 } from '../redux/general/generalAction';
 
 const Categories = () => {
@@ -128,6 +129,10 @@ const Categories = () => {
   };
 
   //////////////////////////// END OF THE CARD FOR DISPLAYINY EACH CATEGORY //////////////////////////
+
+  useEffect(() => {
+    dispatch(getAllCategories())
+  }, [dispatch])
 
   return (
     <>
