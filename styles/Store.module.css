@@ -133,6 +133,7 @@
   @media only screen and (max-width: 899px) {
     .typing_text {
       display: flex;
+      padding-top: 150px;
     }
     .checkout_select_options {
       width: 251px;
@@ -229,7 +230,7 @@
       padding-top: 0px;
     }
 
-    .typing_text { top: 120px; }
+    .typing_text { top: 190px; }
   
     .smallSizeView {
       display: none;
@@ -241,6 +242,8 @@
       top: 140px;
       width: 100% !important;
     }
+
+    .typing-text { margin-top: 250px }
   }
   
   @media only screen and (max-width: 369px) {

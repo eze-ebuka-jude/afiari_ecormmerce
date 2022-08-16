@@ -124,7 +124,7 @@ function CheckoutCart({ handleCheckOut, loading }) {
 
   const handleplaceOrder = () => {
     if (orderNumber === undefined || masterId === undefined) {
-      toast.error('Something went wrong')
+      // toast.error('Something went wrong')
     }else {
       location.replace(
         `/paystack?orderNumber=${orderNumber}&paymentType=${selectedPayment}&shippingAddress=${selectedAddress.id}&masterRecordId=${masterId}&userEmail=${email}`

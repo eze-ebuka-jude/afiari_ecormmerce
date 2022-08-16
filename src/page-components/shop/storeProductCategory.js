@@ -102,6 +102,7 @@ const StoreProductCategory = ({setIsLoading}) => {
           overflowY: 'auto',
           overflowX: 'hidden',
           marginTop: '0 !important',
+          paddingTop: '40px'
         }}
         className={styles.cart__warraper}
       >
