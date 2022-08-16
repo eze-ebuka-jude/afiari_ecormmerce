@@ -182,7 +182,7 @@ const CartComponent = ({ handleCancel, setId }) => {
                 </Typography>
                 <Typography className={styles.cart_details} variant="p">
                   {isLogged_in
-                    ? `${cart?.cart?.[0]?.currency} ` + item.charged_unit_price
+                    ? `${cart?.cart?.[0]?.currency} ` + item.charged_cost
                     : item?.currency}
                   {!isLogged_in && formatCurrency(item?.price)}
                 </Typography>
@@ -269,7 +269,7 @@ const CartComponent = ({ handleCancel, setId }) => {
             setLoading(true);
             if (isLogged_in) {
               setLoading(false);
-              checkout()
+              checkout();
             } else {
               toast.error('You need to be logged in');
               setLoading(false);
