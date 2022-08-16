@@ -24,7 +24,6 @@ const ProtectedRoutes = ({ router, children }) => {
     appRoutes.STORE,
   ];
 
-  console.log(router.pathname)
   const pathIsProtected = unProtectedRoutes.indexOf(router.pathname) === -1;
   useEffect(() => {
      if (!localStorage.getItem(authToken) && pathIsProtected ) {

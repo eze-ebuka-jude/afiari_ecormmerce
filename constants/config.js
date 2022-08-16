@@ -158,13 +158,17 @@ const API_ROUTES = {
     route: 'Product/search?search_text=',
     method: 'GET',
   },
+  searchStoreProduct: {
+    route: 'Product/search/local-store/',
+    method: 'GET',
+  },
   shouldReview: {
     route: 'Product/reviews/can-user-post-review?productId=',
     method: 'GET',
   },
   getStores: {
     route: 'Store/get/stores-in-location',
-    method: 'GET'
+    method: 'GET',
   },
   searchStoreProduct: {
     route: 'Product/search/local-store',
@@ -176,20 +180,20 @@ const API_ROUTES = {
   // },
   getStoreById: {
     route: 'Store',
-    method: 'GET'
+    method: 'GET',
   },
   getStoreProductsById: {
     route: 'Store/products-from-store',
-    method: 'GET'
+    method: 'GET',
   },
   searchStore: {
     route: 'Store/search/stores/in-location',
-    method: 'GET'
+    method: 'GET',
   },
   storeCategory: {
     route: 'Product/category',
-    method: 'GET'
-  }
+    method: 'GET',
+  },
 };
 
 const authToken = 'Afiari_access';

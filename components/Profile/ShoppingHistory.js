@@ -6,38 +6,11 @@ import styles from '../../styles/Profile.module.css';
 import leftArrow from '../../public/leftArrow.svg';
 import rightArrow from '../../public/rightArrow.svg';
 import { useSelector } from 'react-redux';
-import { withStyles } from "@material-ui/core/styles";
 import ShoppingDetails from './ShoppingDetails';
 
-const RedTextTypography = withStyles({
-  root: {
-    color: "red"
-  }
-})(Typography);
-
-const BlackTextTypography = withStyles({
-  root: {
-    color: "black"
-  }
-})(Typography);
-
-const GreenTextTypography = withStyles({
-  root: {
-    color: "green"
-  }
-})(Typography);
-
-const YellowTextTypography = withStyles({
-  root: {
-    color: "yellow"
-  }
-})(Typography);
-
-const BlueTextTypography = withStyles({
-  root: {
-    color: "blue"
-  }
-})(Typography);
+const delivered = { color: 'green' };
+const pending = { color: 'yellow' };
+const cancelled = { color: 'red' };
 
 function ShoppingHistory() {
   const { loading, shoppingHistory, user_address } = useSelector(
@@ -49,7 +22,6 @@ function ShoppingHistory() {
   const emptySelectedItem = () => {
     setSelectedItems(null)
   }
-
   return (
     <Box
       sx={{
@@ -159,8 +131,6 @@ function ShoppingHistory() {
                                 style={{
                                   borderRight: '1px solid grey',
                                   paddingRight: '10px',
-                                  fontWeight: 'bold',
-                                  color: 'black'
                                 }}
                               >
                                 Total Purchase
@@ -168,8 +138,6 @@ function ShoppingHistory() {
                               <td
                                 style={{
                                   paddingLeft: '10px',
-                                  fontWeight: 'bold',
-                                  color: 'black'
                                 }}
                               >
                                 {item.currency + item.total_cost}
@@ -226,14 +194,7 @@ function ShoppingHistory() {
                                   paddingLeft: '10px',
                                 }}
                               >
-                                {item?.order_status === "Cancelled" ? (
-                                  <RedTextTypography>Cancelled</RedTextTypography>) : 
-                                  item?.order_status === "Delivered" ? (
-                                  <GreenTextTypography>Delivered</GreenTextTypography>
-                                  ) : item?.order_status === "New" ? (
-                                    <BlueTextTypography>New</BlueTextTypography>
-                                  ) : (<BlackTextTypography>{item?.order_status}</BlackTextTypography>)}
-                                {/* {item?.order_status} */}
+                                {item?.order_status}
                               </td>
                             </tr>
                           </tbody>
