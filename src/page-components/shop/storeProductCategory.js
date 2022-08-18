@@ -104,15 +104,13 @@ const StoreProductCategory = ({setIsLoading}) => {
           marginTop: '0 !important',
           paddingTop: '40px'
         }}
-        className={styles.cart__warraper}
+        className={styles.category__warraper}
       >
-        <br />
-        <br />
         <ListItem
           sx={{
             cursor: 'pointer',
             background: '#fff',
-            marginTop: '250px',
+            marginTop: '230px !important',
             color: selected === 'all' ? '#0A503D' : '#3a3a3a',
             // fontWeight: selected === item.id ? '800' : 'normal',
             // fontSize: selected === item.id ? '20rem' : '30px',

@@ -120,6 +120,11 @@
     width: 3px;
     display: flex;
   }
+
+  .category__warraper::-webkit-scrollbar {
+    width: 3px;
+    display: flex;
+  }
   
   .checkout_select_options {
     width: 360px;
@@ -187,6 +192,14 @@
       font-size: 14px;
       line-height: 22px;
       margin-bottom: 2px;
+    }
+
+    .cart__warraper {
+      padding-top: 15px !important;
+    }
+  
+    .category__warraper {
+      padding-top: 20px !important;
     }
   
     /* .product_img {

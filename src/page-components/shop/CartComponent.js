@@ -128,6 +128,7 @@ const CartComponent = ({ handleCancel, setId }) => {
             width: '100%',
             marginBottom: '2rem',
             marginTop: '1rem',
+            paddingTop: '0'
             // border: '1px solid red',
           }}
           className={styles.cart__warraper}

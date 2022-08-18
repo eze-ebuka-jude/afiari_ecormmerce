@@ -87,9 +87,9 @@ const ProductCategory = ({setIsLoading}) => {
           maxHeight: '300px',
           overflowY: 'auto',
           overflowX: 'hidden',
-          marginTop: '0 !important',
+          paddingTop: '20px !important',
         }}
-        className={styles.cart__warraper}
+        className={styles.category__warraper}
       >
         <ListItem
           sx={{

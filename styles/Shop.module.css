@@ -122,6 +122,11 @@
   display: flex;
 }
 
+.category__warraper::-webkit-scrollbar {
+  width: 3px;
+  display: flex;
+}
+
 .checkout_select_options {
   width: 360px;
   height: 50px;
@@ -153,7 +158,7 @@
     display: flex;
     background: white;
     position: absolute;
-    bottom: 120px;
+    top: 280px;
     width: 100%;
     padding: 10px;
   }
@@ -243,8 +248,12 @@
 }
 
 .cart__warraper {
-    padding-top: 90px !important;
+    padding-top: 15px !important;
   }
+
+.category__warraper {
+  padding-top: 20px !important;
+}
 
 @media only screen and (max-width: 369px) {
   .cart__warraper {
