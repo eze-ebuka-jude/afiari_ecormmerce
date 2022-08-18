@@ -12,11 +12,11 @@ import {
   Typography,
 } from '@mui/material';
 import {
-    getAllProducts,
-    getAllCountries,
-    getSearchProduct,
-    setSearched,
-  } from '../../redux/general/generalAction';
+  getAllProducts,
+  getAllCountries,
+  getSearchProduct,
+  setSearched,
+} from '../../redux/general/generalAction';
 import { ButtonSmall as Button } from '../Button';
 import styles from '../../../styles/Navbar.module.css';
 import style from '../../../styles/Shop.module.css';
@@ -37,13 +37,12 @@ import { styled } from '@mui/material/styles';
 import { toggleModal } from '../../redux/stores/storesActions';
 import Tooltip, { TooltipProps, tooltipClasses } from '@mui/material/Tooltip';
 
-
 const SearchNavbar = ({ setIsLoading }) => {
   const [showNav, setShowNav] = useState(false);
   const [menuIcon, setMenuIcon] = useState(false);
   const [show, setShow] = useState(false);
   const { totalItems, emptyCart } = useCart();
-//   const [val, setVal] = useState('');
+  //   const [val, setVal] = useState('');
   const [query, setQuery] = useState('');
   const [country, setCountry] = useState('');
 
@@ -87,11 +86,11 @@ const SearchNavbar = ({ setIsLoading }) => {
   };
 
   const changeLogo = () => {
-    setSearchField(true)
-  }
+    setSearchField(true);
+  };
 
   const clearSearchField = () => {
-    setQuery('')
+    setQuery('');
   };
 
   const LightTooltip = styled(({ className, ...props }) => (
@@ -109,39 +108,37 @@ const SearchNavbar = ({ setIsLoading }) => {
 
   // SEARCH
   const search = () => {
-    if(query.trim() === "") return
-     const pageNumber = 1;
+    if (query.trim() === '') return;
+    const pageNumber = 1;
     setIsLoading(true);
-    dispatch(getSearchProduct(query, country, pageNumber))
-  }
+    dispatch(getSearchProduct(query, country, pageNumber));
+  };
 
   const handleStorePage = () => {
-    console.log('MODAL')
-    dispatch(toggleModal())
-  }
+    console.log('MODAL');
+    dispatch(toggleModal());
+  };
 
   useEffect(() => {
     if (query.trim() !== '') {
       setSearchFieldLoaded(true);
     } else {
       setSearchFieldLoaded(false);
-    //   dispatch(setSearched(false));
-    // //   const pageNumber = 1;
-    //   dispatch(getAllProducts(country));
+      //   dispatch(setSearched(false));
+      // //   const pageNumber = 1;
+      //   dispatch(getAllProducts(country));
     }
   }, [query]);
 
   useEffect(() => {
-    dispatch(getAllCountries())
-    .then(() => {
-        let getCountryItem = localStorage.getItem('selectedCountry')
-        getCountryItem = getCountryItem && JSON.parse(getCountryItem)
-        if (getCountryItem !== null) {
-            setCountry(getCountryItem.id)
-        }
-    })  
-  }, [])
-
+    dispatch(getAllCountries()).then(() => {
+      let getCountryItem = localStorage.getItem('selectedCountry');
+      getCountryItem = getCountryItem && JSON.parse(getCountryItem);
+      if (getCountryItem !== null) {
+        setCountry(getCountryItem.id);
+      }
+    });
+  }, []);
 
   return (
     <AppBar
@@ -195,54 +192,51 @@ const SearchNavbar = ({ setIsLoading }) => {
             }}
           >
             {navList?.map((list) => {
-                if (list.value === 'Stores around you')
-                  return (
-                    <>
-                      <LightTooltip
-                        key={list.id}
-                        title="Allow Afiari Help you locate and shop from Stores close to your location"
-                        placement="bottom-start"
-                      >
-                        <li
-                          key={list.id}
-                          className={styles.nav__list}
-                          style={{
-                            fontWeight:
-                              list?.value === activePage ? '600' : '400',
-
-                            color:
-                              list?.value === activePage ? '#000000' : '3a3a3a',
-                          }}
-                          onClick={() => {
-                            dispatch(toggleModal());
-                            // setActivePage(list?.value);
-                            // setActive(true);
-                          }}
-                        >
-                          {list?.value}
-                        </li>
-                      </LightTooltip>
-                    </>
-                  );
+              if (list.value === 'Stores around you')
                 return (
-                  <Link href={list.route} key={list.id} passHref>
+                  <LightTooltip
+                    key={list.id}
+                    title="Allow Afiari Help you locate and shop from Stores close to your location"
+                    placement="bottom-start"
+                  >
                     <li
+                      key={list.id}
                       className={styles.nav__list}
                       style={{
                         fontWeight: list?.value === activePage ? '600' : '400',
 
-                        color: list?.value === activePage ? '#000000' : '3a3a3a',
+                        color:
+                          list?.value === activePage ? '#000000' : '3a3a3a',
                       }}
                       onClick={() => {
-                        setActivePage(list?.value);
-                        setActive(true);
+                        dispatch(toggleModal());
+                        // setActivePage(list?.value);
+                        // setActive(true);
                       }}
                     >
                       {list?.value}
                     </li>
-                  </Link>
+                  </LightTooltip>
                 );
-              })}
+              return (
+                <Link href={list.route} key={list.id} passHref>
+                  <li
+                    className={styles.nav__list}
+                    style={{
+                      fontWeight: list?.value === activePage ? '600' : '400',
+
+                      color: list?.value === activePage ? '#000000' : '3a3a3a',
+                    }}
+                    onClick={() => {
+                      setActivePage(list?.value);
+                      setActive(true);
+                    }}
+                  >
+                    {list?.value}
+                  </li>
+                </Link>
+              );
+            })}
             {/* <li
               className={styles.nav__list}
               style={{
@@ -531,8 +525,8 @@ const SearchNavbar = ({ setIsLoading }) => {
                     : cartItems?.length} */}
               </Box>
             </Box>
-          </Link> 
-            {/* <Box
+          </Link>
+          {/* <Box
             sx={{
               display: { md: 'flex', xs: 'none' },
               flexDirection: 'row',
@@ -541,13 +535,13 @@ const SearchNavbar = ({ setIsLoading }) => {
               width: '100%',
             }}
           > */}
-            {/* ////////////////////////// SEARCH TEXTAREA ////////////////// */}
-            {/* {
+          {/* ////////////////////////// SEARCH TEXTAREA ////////////////// */}
+          {/* {
               searchField ? <SearchNavbar /> : <Search />
             } */}
-            
+
           {/* </Box> */}
-        
+
           {/* <Paper
             className={style.smallSizeView}
             component="form"
@@ -578,14 +572,14 @@ const SearchNavbar = ({ setIsLoading }) => {
                 searchFieldLoaded ? <Clear /> : <Search />
             }
             </IconButton> */}
-            {/* <Box className={style.smallSizeView}>
+          {/* <Box className={style.smallSizeView}>
               <Search />
             </Box> */}
-        {/* </Paper> */}
+          {/* </Paper> */}
 
-        {/* ////////////////////////// END OF SEARCH TEXTAREA ////////////////// */}
+          {/* ////////////////////////// END OF SEARCH TEXTAREA ////////////////// */}
 
-        {/* <Box 
+          {/* <Box 
             className={style.smallSizeView}
             sx={{
             display: {xs: 'none', sm: 'flex', md: 'none'},
@@ -603,8 +597,7 @@ const SearchNavbar = ({ setIsLoading }) => {
             onClick={() => search()}
         />
         </Box> */}
-        
-   
+
           {!menuIcon && (
             <IconButton onClick={handleMenu}>
               <Menu
@@ -685,7 +678,9 @@ const SearchNavbar = ({ setIsLoading }) => {
                                 list?.value === activePage ? '600' : '400',
 
                               color:
-                                list?.value === activePage ? '#000000' : '3a3a3a',
+                                list?.value === activePage
+                                  ? '#000000'
+                                  : '3a3a3a',
                             }}
                             onClick={() => {
                               dispatch(toggleModal());
@@ -703,9 +698,11 @@ const SearchNavbar = ({ setIsLoading }) => {
                       <li
                         className={styles.nav__list}
                         style={{
-                          fontWeight: list?.value === activePage ? '600' : '400',
+                          fontWeight:
+                            list?.value === activePage ? '600' : '400',
 
-                          color: list?.value === activePage ? '#000000' : '3a3a3a',
+                          color:
+                            list?.value === activePage ? '#000000' : '3a3a3a',
                         }}
                         onClick={() => {
                           setActivePage(list?.value);
@@ -926,4 +923,3 @@ const SearchNavbar = ({ setIsLoading }) => {
 };
 
 export default SearchNavbar;
-        

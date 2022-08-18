@@ -269,7 +269,7 @@ export const getAllStoreProducts =
     try {
       dispatch(setIsLoading(true));
       const response = await httpRequest({
-        url: `${API_ROUTES?.getStoreProductsById.route}/${storeId}`,
+        url: `${API_ROUTES?.getStoreProductsById.route}/${storeId}?page_number=${pageNumber}`,
         method: API_ROUTES.getStoreProductsById.method,
         needToken: false,
       });

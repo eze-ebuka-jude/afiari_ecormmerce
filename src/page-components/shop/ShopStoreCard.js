@@ -121,13 +121,16 @@ const ShopStoreCard = ({ isLoading, setIsLoading, query }) => {
 
   const goto = (page) => {
     setPageNumber(page)
+    const storeId = router.query.id;
     if (currentPaginationType === PAGE_SCENERIOS.SEARCH) {
-      const storeId = router.query.id
       dispatch(getSearchProduct(storeId, query, country, page));
     } else if (currentPaginationType === PAGE_SCENERIOS.CATEGORY) {
-      dispatch(getStoreProductsByCategory(country, currentCategory, page));
+      console.log(currentCategory)
+      dispatch(
+        getStoreProductsByCategory(countryId, currentCategory, storeId, page)
+      );
     } else {
-      dispatch(getAllStoreProducts(country, page));
+      dispatch(getAllStoreProducts(storeId, page));
     }
     setIsLoading(true)
   }

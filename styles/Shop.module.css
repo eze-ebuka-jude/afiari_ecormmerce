@@ -242,6 +242,10 @@
   }
 }
 
+.cart__warraper {
+    padding-top: 90px !important;
+  }
+
 @media only screen and (max-width: 369px) {
   .cart__warraper {
     padding: 1rem;
